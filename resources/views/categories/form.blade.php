@@ -1,0 +1,28 @@
+<x-page :title="$category->exists ? 'Edit Category' : 'Add Category'">
+    <div class="card card-body max-w-xl">
+        <form method="POST" action="{{ $category->exists ? route('categories.update', $category) : route('categories.store') }}" class="space-y-5">
+            @csrf
+            @if ($category->exists) @method('PUT') @endif
+
+            <div>
+                <label class="label">Name *</label>
+                <input type="text" name="name" class="input" required autofocus value="{{ old('name', $category->name) }}">
+                <x-input-error :messages="$errors->get('name')" class="mt-1" />
+            </div>
+            <div>
+                <label class="label">Description</label>
+                <input type="text" name="description" class="input" value="{{ old('description', $category->description) }}">
+                <x-input-error :messages="$errors->get('description')" class="mt-1" />
+            </div>
+            <label class="flex items-center gap-2 text-sm">
+                <input type="checkbox" name="is_active" value="1" class="rounded border-gray-300 text-indigo-600"
+                       @checked(old('is_active', $category->is_active))>
+                Active (shown when adding expenses)
+            </label>
+            <div class="flex gap-2">
+                <button class="btn-primary">{{ $category->exists ? 'Update' : 'Save' }}</button>
+                <a href="{{ route('categories.index') }}" class="btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</x-page>
