@@ -1,5 +1,5 @@
 <x-page title="Activity Log">
-    <form method="GET" class="card card-body mb-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 items-end">
+    <x-filters grid="grid-cols-2 sm:grid-cols-3 xl:grid-cols-6" :reset="route('activity.index')">
         <div><label class="label">From</label><input type="date" name="from" value="{{ request('from') }}" class="input"></div>
         <div><label class="label">To</label><input type="date" name="to" value="{{ request('to') }}" class="input"></div>
         <div>
@@ -30,11 +30,7 @@
             </select>
         </div>
         <div><label class="label">Search</label><input type="text" name="search" value="{{ request('search') }}" class="input"></div>
-        <div class="col-span-2 md:col-span-3 lg:col-span-6 flex gap-2">
-            <button class="btn-primary">Filter</button>
-            <a href="{{ route('activity.index') }}" class="btn-secondary">Reset</a>
-        </div>
-    </form>
+    </x-filters>
 
     <div class="card overflow-hidden">
         <div class="overflow-x-auto">

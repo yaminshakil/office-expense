@@ -1,19 +1,19 @@
-@props(['title', 'actions' => null])
+@props(['title', 'actions' => null, 'subtitle' => null])
 
 <x-app-layout>
-    <x-slot name="header">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ $title }}</h2>
-            @if ($actions)
-                <div class="flex flex-wrap gap-2">{{ $actions }}</div>
-            @endif
-        </div>
-    </x-slot>
+    <x-slot name="title">{{ $title }}</x-slot>
 
-    <div class="py-8">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <x-flash />
-            {{ $slot }}
-        </div>
+    <div class="mx-auto max-w-7xl">
+        @if ($actions || $subtitle)
+            <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div class="text-sm text-slate-500">{{ $subtitle }}</div>
+                @if ($actions)
+                    <div class="flex flex-wrap gap-2 [&>*]:flex-1 sm:[&>*]:flex-none">{{ $actions }}</div>
+                @endif
+            </div>
+        @endif
+
+        <x-flash />
+        {{ $slot }}
     </div>
 </x-app-layout>

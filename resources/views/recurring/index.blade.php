@@ -1,6 +1,6 @@
 <x-page title="Recurring Expenses">
     <x-slot name="actions">
-        <a href="{{ route('recurring.create') }}" class="btn-primary">+ Add Recurring</a>
+        <a href="{{ route('recurring.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add Recurring</a>
     </x-slot>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">

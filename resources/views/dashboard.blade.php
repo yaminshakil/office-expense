@@ -1,8 +1,8 @@
 <x-page title="Dashboard">
     <x-slot name="actions">
-        <a href="{{ route('expenses.create') }}" class="btn-primary">+ Add Expense</a>
+        <a href="{{ route('expenses.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add Expense</a>
         @if (auth()->user()->isAdmin())
-            <a href="{{ route('funds.create') }}" class="btn-success">+ Add Fund</a>
+            <a href="{{ route('funds.create') }}" class="btn-accent"><x-icon name="wallet" class="h-4 w-4" /> Add Fund</a>
         @endif
     </x-slot>
 
@@ -10,24 +10,26 @@
         $diff = $stats['last_month'] > 0 ? (($stats['month'] - $stats['last_month']) / $stats['last_month']) * 100 : null;
     @endphp
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 {{ $balance !== null ? 'lg:grid-cols-5' : 'lg:grid-cols-4' }} gap-4 mb-6">
+    <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 {{ $balance !== null ? '2xl:grid-cols-5' : 'xl:grid-cols-4' }} mb-6">
         @if ($balance !== null)
-            <x-stat-card label="Current Balance" :value="taka($balance)" :color="$balance < 0 ? 'rose' : 'emerald'"
-                         :hint="$balance < 0 ? 'Fund is negative!' : 'Funds minus expenses'" />
+            <x-stat-card label="Current Balance" :value="taka($balance)" :color="$balance < 0 ? 'rose' : 'emerald'" icon="wallet"
+                         class="col-span-2 md:col-span-1 {{ $balance < 0 ? '!border-rose-300' : '' }}"
+                         :hint="$balance < 0 ? 'Fund is negative!' : 'Funds minus approved expenses'" />
         @endif
-        <x-stat-card label="Today" :value="taka($stats['today'])" color="sky" />
-        <x-stat-card label="This Month" :value="taka($stats['month'])" color="indigo"
+        <x-stat-card label="Today" :value="taka($stats['today'])" color="sky" icon="clock" />
+        <x-stat-card label="This Month" :value="taka($stats['month'])" color="brand" icon="calendar"
                      :hint="$diff === null ? null : (($diff >= 0 ? '▲ ' : '▼ ').number_format(abs($diff), 1).'% vs last month')" />
-        <x-stat-card label="Last Month" :value="taka($stats['last_month'])" color="amber" />
-        <x-stat-card label="This Year" :value="taka($stats['year'])" color="rose" />
+        <x-stat-card label="Last Month" :value="taka($stats['last_month'])" color="amber" icon="calendar" />
+        <x-stat-card label="This Year" :value="taka($stats['year'])" color="rose" icon="chart" />
     </div>
 
     {{-- Pending approvals --}}
     @if ($pending->c > 0)
-        <div class="mb-6 border border-amber-200 bg-amber-50 text-amber-900 rounded-md px-4 py-3 text-sm flex flex-wrap justify-between items-center gap-2">
-            <span>
-                ⏳ <strong>{{ $pending->c }}</strong> {{ auth()->user()->isAdmin() ? 'expense(s) waiting for your approval' : 'of your expense(s) waiting for approval' }}
-                ({{ taka($pending->s) }}). Not counted in totals yet.
+        <div class="mb-6 border border-gold-300 bg-gold-50 text-brand-900 rounded-xl px-4 py-3 text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="flex items-start gap-2">
+                <x-icon name="clock" class="h-5 w-5 shrink-0 text-gold-600" />
+                <span><strong>{{ $pending->c }}</strong> {{ auth()->user()->isAdmin() ? 'expense(s) waiting for your approval' : 'of your expense(s) waiting for approval' }}
+                ({{ taka($pending->s) }}). Not counted in totals yet.</span>
             </span>
             @if (auth()->user()->isAdmin())
                 <a href="{{ route('approvals.index') }}" class="btn-primary">Review now</a>
@@ -127,7 +129,7 @@
                     @forelse ($recent as $e)
                         <tr class="cursor-pointer" onclick="location='{{ route('expenses.show', $e) }}'">
                             <td>{{ $e->expense_date->format('d M Y') }}</td>
-                            <td><span class="badge bg-indigo-50 text-indigo-700">{{ $e->category->name }}</span></td>
+                            <td><span class="badge bg-brand-50 text-brand-700">{{ $e->category->name }}</span></td>
                             <td>{{ \Illuminate\Support\Str::limit($e->description, 50) ?: '—' }}</td>
                             <td>{{ $e->user->name }}</td>
                             <td><span class="badge {{ $e->status_badge_class }}">{{ ucfirst($e->status) }}</span></td>

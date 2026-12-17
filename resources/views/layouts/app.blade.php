@@ -4,33 +4,70 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="theme-color" content="#04103f">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ isset($title) && trim($title) !== '' ? trim(strip_tags($title)).' · ' : '' }}{{ config('app.name') }}</title>
+        <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+        <link rel="icon" type="image/png" href="{{ asset('images/favicon-32.png') }}">
+        <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
 
-        <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
 
-        <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.navigation')
+    <body class="font-sans antialiased" x-data="{ sidebar: false }" :class="sidebar && 'overflow-hidden lg:overflow-auto'"
+          @keydown.escape.window="sidebar = false">
+        @include('layouts.sidebar')
 
-            <!-- Page Heading -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
+        <div class="lg:pl-64 min-h-screen flex flex-col">
+            {{-- Top bar --}}
+            <header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6">
+                <button type="button" @click="sidebar = true" class="-ms-1 rounded-md p-2 text-slate-600 hover:bg-slate-100 lg:hidden" aria-label="Open menu">
+                    <x-icon name="menu" class="h-6 w-6" />
+                </button>
+                <img src="{{ asset('images/ruvanta-mark.png') }}" alt="" class="h-8 w-auto sm:hidden">
+                <h1 class="min-w-0 flex-1 truncate text-base font-semibold text-slate-900 sm:text-lg">
+                    {{ $title ?? config('app.name') }}
+                </h1>
+
+                <div class="flex items-center gap-1 sm:gap-2">
+                    <x-notification-bell />
+
+                    <div class="relative" x-data="{ open: false }" @click.outside="open = false">
+                        <button type="button" @click="open = ! open" class="flex items-center gap-2 rounded-full p-1 sm:pe-2 hover:bg-slate-100" aria-label="Account menu">
+                            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-800 text-sm font-bold text-white">{{ mb_strtoupper(mb_substr(Auth::user()->name, 0, 1)) }}</span>
+                            <span class="hidden text-left leading-tight md:block">
+                                <span class="block text-sm font-semibold text-slate-800">{{ Auth::user()->name }}</span>
+                                <span class="block text-xs text-slate-500">{{ ucfirst(Auth::user()->role) }}</span>
+                            </span>
+                            <x-icon name="chevron-down" class="hidden h-4 w-4 text-slate-400 md:block" />
+                        </button>
+                        <div x-show="open" x-cloak x-transition class="absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-lg bg-white shadow-lg ring-1 ring-slate-200">
+                            <div class="border-b px-4 py-3 text-sm">
+                                <div class="font-semibold text-slate-800 truncate">{{ Auth::user()->name }}</div>
+                                <div class="text-xs text-slate-500 truncate">{{ Auth::user()->email }}</div>
+                            </div>
+                            <a href="{{ route('profile.edit') }}" class="flex items-center gap-2 px-4 py-2.5 text-sm hover:bg-slate-50"><x-icon name="key" class="h-4 w-4 text-slate-400" /> Profile &amp; Password</a>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button class="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-red-600 hover:bg-red-50"><x-icon name="logout" class="h-4 w-4" /> Log out</button>
+                            </form>
+                        </div>
                     </div>
-                </header>
-            @endisset
+                </div>
+            </header>
 
-            <!-- Page Content -->
-            <main>
+            <main class="flex-1 px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+                @isset($header)
+                    <div class="mb-6">{{ $header }}</div>
+                @endisset
                 {{ $slot }}
             </main>
+
+            <footer class="px-4 py-4 text-center text-xs text-slate-400 sm:px-6 lg:px-8">
+                {{ config('app.name') }} · Ruvanta Holdings Ltd.
+            </footer>
         </div>
     </body>
 </html>

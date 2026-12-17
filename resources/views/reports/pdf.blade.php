@@ -19,6 +19,7 @@
     </style>
 </head>
 <body>
+    <img src="{{ public_path('images/ruvanta-logo.png') }}" alt="Ruvanta Holdings Ltd." style="height: 38px; margin-bottom: 6px;">
     <h1>{{ config('app.name') }} — Expense Report</h1>
     <div class="muted">
         Period: {{ \Illuminate\Support\Carbon::parse($filters['from'])->format('d M Y') }}

@@ -32,7 +32,7 @@
                 <textarea name="note" rows="2" class="input">{{ old('note', $vendor->note) }}</textarea>
             </div>
             <label class="flex items-center gap-2 text-sm md:col-span-2">
-                <input type="checkbox" name="is_active" value="1" class="rounded border-gray-300 text-indigo-600" @checked(old('is_active', $vendor->is_active))>
+                <input type="checkbox" name="is_active" value="1" class="rounded border-gray-300 text-brand-600" @checked(old('is_active', $vendor->is_active))>
                 Active (suggested when entering expenses)
             </label>
             <div class="md:col-span-2 flex flex-wrap gap-2">

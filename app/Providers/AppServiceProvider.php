@@ -32,7 +32,7 @@ class AppServiceProvider extends ServiceProvider
             \App\Models\ActivityLog::record('login_failed', 'Failed login for '.($e->credentials['email'] ?? 'unknown'), null, null, $e->user?->id);
         });
 
-        \Illuminate\Support\Facades\View::composer('layouts.navigation', function ($view) {
+        \Illuminate\Support\Facades\View::composer('layouts.sidebar', function ($view) {
             $user = auth()->user();
             $view->with('pendingApprovals', $user?->isAdmin() ? \App\Models\Expense::pending()->count() : 0);
         });

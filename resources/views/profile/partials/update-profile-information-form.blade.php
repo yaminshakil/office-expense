@@ -33,7 +33,7 @@
                     <p class="text-sm mt-2 text-gray-800">
                         {{ __('Your email address is unverified.') }}
 
-                        <button form="send-verification" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <button form="send-verification" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500">
                             {{ __('Click here to re-send the verification email.') }}
                         </button>
                     </p>
@@ -49,7 +49,7 @@
 
         <div>
             <label class="flex items-start gap-2 text-sm">
-                <input type="checkbox" name="email_notifications" value="1" class="mt-0.5 rounded border-gray-300 text-indigo-600"
+                <input type="checkbox" name="email_notifications" value="1" class="mt-0.5 rounded border-gray-300 text-brand-600"
                        @checked(old('email_notifications', $user->email_notifications))>
                 <span><strong>Email notifications</strong> — also send approvals, budget alerts and bill reminders to my email.
                     <span class="text-gray-500">(In-app 🔔 notifications are always on.)</span></span>

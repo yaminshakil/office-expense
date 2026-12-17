@@ -27,7 +27,7 @@
         <ul class="max-h-96 overflow-y-auto divide-y divide-gray-100">
             @forelse ($latest as $n)
                 <li>
-                    <a href="{{ route('notifications.open', $n->id) }}" class="flex gap-3 px-4 py-3 hover:bg-gray-50 {{ $n->read_at ? '' : 'bg-indigo-50/50' }}">
+                    <a href="{{ route('notifications.open', $n->id) }}" class="flex gap-3 px-4 py-3 hover:bg-gray-50 {{ $n->read_at ? '' : 'bg-brand-50/50' }}">
                         <span>{{ $n->data['icon'] ?? '🔔' }}</span>
                         <div class="min-w-0">
                             <div class="text-sm font-medium text-gray-900">{{ $n->data['title'] ?? '' }}</div>

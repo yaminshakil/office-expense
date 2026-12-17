@@ -1,7 +1,7 @@
 <x-page title="Expense Report">
     <x-slot name="actions">
-        <a href="{{ route('reports.pdf', request()->query()) }}" class="btn-danger">⬇ PDF</a>
-        <a href="{{ route('reports.excel', request()->query()) }}" class="btn-success">⬇ Excel</a>
+        <a href="{{ route('reports.pdf', request()->query()) }}" class="btn-danger"><x-icon name="download" class="h-4 w-4" /> PDF</a>
+        <a href="{{ route('reports.excel', request()->query()) }}" class="btn-success"><x-icon name="download" class="h-4 w-4" /> Excel</a>
     </x-slot>
 
     @php
@@ -18,7 +18,7 @@
             <span class="text-gray-500 self-center">Quick:</span>
             @foreach ($presets as $label => [$f, $t])
                 <a href="{{ route('reports.index', ['from' => $f->toDateString(), 'to' => $t->toDateString()]) }}"
-                   class="px-3 py-1 rounded-full border {{ $filters['from'] == $f->toDateString() && $filters['to'] == $t->toDateString() ? 'bg-indigo-600 text-white border-indigo-600' : 'border-gray-300 hover:bg-gray-50' }}">{{ $label }}</a>
+                   class="px-3 py-1 rounded-full border {{ $filters['from'] == $f->toDateString() && $filters['to'] == $t->toDateString() ? 'bg-brand-600 text-white border-brand-600' : 'border-gray-300 hover:bg-gray-50' }}">{{ $label }}</a>
             @endforeach
         </div>
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 items-end">

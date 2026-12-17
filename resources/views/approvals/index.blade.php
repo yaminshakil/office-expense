@@ -33,7 +33,7 @@
                                 <td><input type="checkbox" value="{{ $e->id }}" x-model.number="selected" class="rounded border-gray-300"></td>
                                 <td>{{ $e->expense_date->format('d M Y') }}</td>
                                 <td class="font-medium">{{ $e->user->name }}</td>
-                                <td><span class="badge bg-indigo-50 text-indigo-700">{{ $e->category->name }}</span></td>
+                                <td><span class="badge bg-brand-50 text-brand-700">{{ $e->category->name }}</span></td>
                                 <td class="whitespace-normal max-w-xs">{{ $e->description ?: '—' }}</td>
                                 <td>{{ $e->paid_to ?: '—' }}</td>
                                 <td>

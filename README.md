@@ -1,4 +1,4 @@
-# Office Expense
+# Ruvanta Office — Office Expense Tracker
 
 Office-er khoroj hisab rakhar jonno Laravel 12 + MySQL app.
 
@@ -58,7 +58,7 @@ MAIL_SCHEME=null
 MAIL_USERNAME=your-office@gmail.com
 MAIL_PASSWORD=your-app-password
 MAIL_FROM_ADDRESS=your-office@gmail.com
-MAIL_FROM_NAME="Office Expense"
+MAIL_FROM_NAME="Ruvanta Office"
 ```
 
 Tarpor `php artisan config:clear`. Email fail korleo app thamena; 🔔 notification thik thake, error log-e jay.

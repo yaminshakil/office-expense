@@ -1,9 +1,10 @@
 <x-page title="Expense Categories">
     <x-slot name="actions">
-        <a href="{{ route('categories.create') }}" class="btn-primary">+ Add Category</a>
+        <a href="{{ route('categories.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add Category</a>
     </x-slot>
 
     <div class="card overflow-hidden">
+        <div class="overflow-x-auto">
         <table class="table">
             <thead>
                 <tr><th>Name</th><th>Description</th><th>Status</th><th class="text-right">Entries</th><th class="text-right">Total Spent</th><th></th></tr>
@@ -39,5 +40,6 @@
                 @endforelse
             </tbody>
         </table>
+        </div>
     </div>
 </x-page>

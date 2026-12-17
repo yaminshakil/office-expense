@@ -1,6 +1,6 @@
 <x-page title="Funds (Cash In)">
     <x-slot name="actions">
-        <a href="{{ route('funds.create') }}" class="btn-primary">+ Add Fund</a>
+        <a href="{{ route('funds.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add Fund</a>
     </x-slot>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">

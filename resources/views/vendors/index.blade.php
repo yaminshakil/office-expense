@@ -1,6 +1,6 @@
 <x-page title="Vendors">
     <x-slot name="actions">
-        <a href="{{ route('vendors.create') }}" class="btn-primary">+ Add Vendor</a>
+        <a href="{{ route('vendors.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add Vendor</a>
     </x-slot>
 
     <form method="GET" class="card card-body mb-6 flex flex-wrap gap-3 items-end">

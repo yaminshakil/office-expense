@@ -13,7 +13,7 @@
         <ul class="divide-y divide-gray-100">
             @forelse ($notifications as $n)
                 <li>
-                    <a href="{{ route('notifications.open', $n->id) }}" class="flex gap-4 px-6 py-4 hover:bg-gray-50 {{ $n->read_at ? '' : 'bg-indigo-50/40' }}">
+                    <a href="{{ route('notifications.open', $n->id) }}" class="flex gap-4 px-6 py-4 hover:bg-gray-50 {{ $n->read_at ? '' : 'bg-brand-50/40' }}">
                         <span class="text-xl">{{ $n->data['icon'] ?? '🔔' }}</span>
                         <div class="flex-1 min-w-0">
                             <div class="flex justify-between gap-3">
@@ -22,7 +22,7 @@
                             </div>
                             <p class="text-sm text-gray-600">{{ $n->data['message'] ?? '' }}</p>
                         </div>
-                        @unless ($n->read_at)<span class="mt-2 h-2 w-2 rounded-full bg-indigo-600 shrink-0"></span>@endunless
+                        @unless ($n->read_at)<span class="mt-2 h-2 w-2 rounded-full bg-brand-600 shrink-0"></span>@endunless
                     </a>
                 </li>
             @empty

@@ -1,9 +1,10 @@
 <x-page title="Users">
     <x-slot name="actions">
-        <a href="{{ route('users.create') }}" class="btn-primary">+ Add User</a>
+        <a href="{{ route('users.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add User</a>
     </x-slot>
 
     <div class="card overflow-hidden">
+        <div class="overflow-x-auto">
         <table class="table">
             <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th class="text-right">Expenses</th><th class="text-right">Total</th><th></th></tr></thead>
             <tbody class="divide-y divide-gray-100">
@@ -26,5 +27,6 @@
                 @endforeach
             </tbody>
         </table>
+        </div>
     </div>
 </x-page>

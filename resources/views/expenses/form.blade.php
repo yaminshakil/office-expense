@@ -64,7 +64,7 @@
             <div class="md:col-span-2">
                 <label class="label">Receipt / Voucher (jpg, png, pdf — max 5MB)</label>
                 <input type="file" name="receipt" accept=".jpg,.jpeg,.png,.webp,.pdf"
-                       class="block w-full text-sm text-gray-600 file:me-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                       class="block w-full text-sm text-gray-600 file:me-3 file:py-2 file:px-4 file:rounded-md file:border-0 file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100">
                 <x-input-error :messages="$errors->get('receipt')" class="mt-1" />
                 @if ($expense->receipt_path)
                     <div class="mt-2 text-sm flex items-center gap-4">

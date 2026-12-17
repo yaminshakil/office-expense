@@ -70,13 +70,13 @@
             </div>
             <div class="md:col-span-2 space-y-2">
                 <label class="flex items-start gap-2 text-sm">
-                    <input type="checkbox" name="auto_create" value="1" class="mt-0.5 rounded border-gray-300 text-indigo-600"
+                    <input type="checkbox" name="auto_create" value="1" class="mt-0.5 rounded border-gray-300 text-brand-600"
                            @checked(old('auto_create', $item->auto_create))>
                     <span><strong>Auto-create</strong> — record the expense automatically on each due date (good for fixed bills like rent).
                     Otherwise it appears on the dashboard as a reminder.</span>
                 </label>
                 <label class="flex items-center gap-2 text-sm">
-                    <input type="checkbox" name="is_active" value="1" class="rounded border-gray-300 text-indigo-600"
+                    <input type="checkbox" name="is_active" value="1" class="rounded border-gray-300 text-brand-600"
                            @checked(old('is_active', $item->is_active))>
                     Active
                 </label>

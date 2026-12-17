@@ -1,10 +1,9 @@
 <x-page title="Expenses">
     <x-slot name="actions">
-        <a href="{{ route('expenses.create') }}" class="btn-primary">+ Add Expense</a>
+        <a href="{{ route('expenses.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add Expense</a>
     </x-slot>
 
-    {{-- Filters --}}
-    <form method="GET" class="card card-body mb-6 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 items-end">
+    <x-filters grid="grid-cols-2 sm:grid-cols-3 xl:grid-cols-4" :reset="route('expenses.index')">
         <div>
             <label class="label">From</label>
             <input type="date" name="from" value="{{ $filters['from'] ?? '' }}" class="input">
@@ -51,22 +50,47 @@
                 </select>
             </div>
         @endif
-        <div class="{{ $users->isNotEmpty() ? '' : 'lg:col-span-2' }}">
+        <div class="col-span-2 sm:col-span-1 {{ $users->isNotEmpty() ? 'xl:col-span-2' : 'xl:col-span-3' }}">
             <label class="label">Search</label>
             <input type="text" name="search" value="{{ $filters['search'] ?? '' }}" placeholder="Description / paid to" class="input">
         </div>
-        <div class="col-span-2 md:col-span-4 lg:col-span-7 flex gap-2">
-            <button class="btn-primary">Filter</button>
-            <a href="{{ route('expenses.index') }}" class="btn-secondary">Reset</a>
-        </div>
-    </form>
+    </x-filters>
 
     <div class="card overflow-hidden">
-        <div class="px-6 py-4 border-b flex justify-between items-center">
-            <span class="text-sm text-gray-500">{{ $expenses->total() }} records</span>
-            <span class="text-sm">Total (filtered, all statuses): <strong class="text-lg text-gray-900">{{ taka($total) }}</strong></span>
+        <div class="card-header">
+            <span class="text-sm text-slate-500">{{ $expenses->total() }} records</span>
+            <span class="text-sm text-slate-600">Total <span class="hidden sm:inline">(all statuses)</span>: <strong class="text-base sm:text-lg text-slate-900">{{ taka($total) }}</strong></span>
         </div>
-        <div class="overflow-x-auto">
+
+        {{-- Phone: card list --}}
+        <ul class="divide-y divide-slate-100 md:hidden">
+            @forelse ($expenses as $e)
+                <li>
+                    <a href="{{ route('expenses.show', $e) }}" class="flex items-start gap-3 px-4 py-3.5 active:bg-slate-50">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2">
+                                <span class="truncate font-medium text-slate-900">{{ $e->description ?: $e->category->name }}</span>
+                                @if ($e->receipt_path)<x-icon name="paperclip" class="h-3.5 w-3.5 shrink-0 text-slate-400" />@endif
+                                @if ($e->recurring_expense_id)<x-icon name="repeat" class="h-3.5 w-3.5 shrink-0 text-slate-400" />@endif
+                            </div>
+                            <div class="mt-0.5 truncate text-xs text-slate-500">
+                                {{ $e->expense_date->format('d M Y') }} · {{ $e->category->name }}{{ $e->paid_to ? ' · '.$e->paid_to : '' }}
+                                @if (auth()->user()->isAdmin()) · {{ $e->user->name }}@endif
+                            </div>
+                        </div>
+                        <div class="shrink-0 text-right">
+                            <div class="font-semibold text-slate-900">{{ taka($e->amount) }}</div>
+                            <span class="badge mt-1 {{ $e->status_badge_class }}">{{ ucfirst($e->status) }}</span>
+                        </div>
+                    </a>
+                </li>
+            @empty
+                <li class="px-4 py-10 text-center text-sm text-slate-500">No expenses found.</li>
+            @endforelse
+        </ul>
+
+        {{-- Tablet & desktop: table --}}
+        <div class="hidden overflow-x-auto md:block">
             <table class="table">
                 <thead>
                     <tr>
@@ -85,24 +109,26 @@
                     @forelse ($expenses as $e)
                         <tr>
                             <td>{{ $e->expense_date->format('d M Y') }}</td>
-                            <td><span class="badge bg-indigo-50 text-indigo-700">{{ $e->category->name }}</span></td>
+                            <td><span class="badge bg-brand-50 text-brand-700">{{ $e->category->name }}</span></td>
                             <td class="max-w-xs truncate" title="{{ $e->description }}">
                                 {{ \Illuminate\Support\Str::limit($e->description, 40) ?: '—' }}
-                                @if ($e->receipt_path)<span title="Has receipt">📎</span>@endif
+                                @if ($e->receipt_path)<x-icon name="paperclip" class="inline h-3.5 w-3.5 text-slate-400" />@endif
                             </td>
                             <td>{{ $e->paid_to ?: '—' }}</td>
                             <td>{{ $e->payment_method_label }}</td>
                             <td>
                                 <span class="badge {{ $e->status_badge_class }}" title="{{ $e->rejection_reason }}">{{ ucfirst($e->status) }}</span>
-                                @if ($e->recurring_expense_id)<span title="Recurring bill">🔁</span>@endif
+                                @if ($e->recurring_expense_id)<x-icon name="repeat" class="inline h-3.5 w-3.5 text-slate-400" />@endif
                             </td>
                             @if (auth()->user()->isAdmin())<td>{{ $e->user->name }}</td>@endif
                             <td class="text-right font-semibold">{{ taka($e->amount) }}</td>
-                            <td class="text-right space-x-2">
-                                <a href="{{ route('expenses.show', $e) }}" class="link">View</a>
-                                @if (auth()->user()->isAdmin() || ! $e->isApproved())
-                                    <a href="{{ route('expenses.edit', $e) }}" class="link">Edit</a>
-                                @endif
+                            <td class="text-right">
+                                <div class="flex justify-end gap-1">
+                                    <a href="{{ route('expenses.show', $e) }}" class="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-brand-700" title="View"><x-icon name="eye" class="h-4 w-4" /></a>
+                                    @if (auth()->user()->isAdmin() || ! $e->isApproved())
+                                        <a href="{{ route('expenses.edit', $e) }}" class="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-brand-700" title="Edit"><x-icon name="edit" class="h-4 w-4" /></a>
+                                    @endif
+                                </div>
                             </td>
                         </tr>
                     @empty
@@ -111,6 +137,6 @@
                 </tbody>
             </table>
         </div>
-        <div class="px-6 py-4">{{ $expenses->links() }}</div>
+        <div class="px-4 py-3 sm:px-6">{{ $expenses->links() }}</div>
     </div>
 </x-page>

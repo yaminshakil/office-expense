@@ -15,7 +15,7 @@
                 <x-input-error :messages="$errors->get('description')" class="mt-1" />
             </div>
             <label class="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="is_active" value="1" class="rounded border-gray-300 text-indigo-600"
+                <input type="checkbox" name="is_active" value="1" class="rounded border-gray-300 text-brand-600"
                        @checked(old('is_active', $category->is_active))>
                 Active (shown when adding expenses)
             </label>
