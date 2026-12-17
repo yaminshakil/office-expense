@@ -118,10 +118,10 @@
     </div>
 
     <div class="card overflow-hidden">
-        <h3 class="px-6 py-4 border-b font-semibold text-gray-800">Details</h3>
+        <h3 class="px-4 sm:px-6 py-4 border-b border-slate-100 font-semibold text-gray-800">Details</h3>
         <div class="overflow-x-auto">
             <table class="table">
-                <thead><tr><th>#</th><th>Date</th><th>Category</th><th>Description</th><th>Paid To</th><th>Payment</th><th>By</th><th class="text-right">Amount</th></tr></thead>
+                <thead><tr><th class="col-xl">#</th><th>Date</th><th>Category</th><th>Description</th><th class="col-xl">Paid To</th><th class="col-xl">Payment</th><th class="col-xl">By</th><th class="text-right">Amount</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse ($expenses as $i => $e)
                         <tr>

@@ -32,7 +32,7 @@
                 <label class="label">Note</label>
                 <textarea name="note" rows="3" class="input">{{ old('note', $fund->note) }}</textarea>
             </div>
-            <div class="md:col-span-2 flex gap-2">
+            <div class="md:col-span-2 flex flex-col gap-2 sm:flex-row [&>*]:w-full sm:[&>*]:w-auto">
                 <button class="btn-primary">{{ $fund->exists ? 'Update' : 'Save' }}</button>
                 <a href="{{ route('funds.index') }}" class="btn-secondary">Cancel</a>
             </div>

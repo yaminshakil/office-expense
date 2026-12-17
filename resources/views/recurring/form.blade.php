@@ -81,7 +81,7 @@
                     Active
                 </label>
             </div>
-            <div class="md:col-span-2 flex gap-2">
+            <div class="md:col-span-2 flex flex-col gap-2 sm:flex-row [&>*]:w-full sm:[&>*]:w-auto">
                 <button class="btn-primary">{{ $item->exists ? 'Update' : 'Save' }}</button>
                 <a href="{{ route('recurring.index') }}" class="btn-secondary">Cancel</a>
             </div>

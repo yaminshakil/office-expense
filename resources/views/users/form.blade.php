@@ -42,7 +42,7 @@
                 <label class="label">Confirm Password</label>
                 <input type="password" name="password_confirmation" class="input" autocomplete="new-password">
             </div>
-            <div class="md:col-span-2 flex gap-2">
+            <div class="md:col-span-2 flex flex-col gap-2 sm:flex-row [&>*]:w-full sm:[&>*]:w-auto">
                 <button class="btn-primary">{{ $user->exists ? 'Update' : 'Create' }}</button>
                 <a href="{{ route('users.index') }}" class="btn-secondary">Cancel</a>
             </div>

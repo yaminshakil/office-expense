@@ -4,11 +4,14 @@
         <div class="card overflow-hidden mb-8">
             <form method="POST" action="{{ route('approvals.bulk') }}">
                 @csrf
-                <div class="px-6 py-4 border-b flex flex-wrap justify-between items-center gap-3">
+                <div class="px-4 sm:px-6 py-4 border-b border-slate-100 flex flex-wrap justify-between items-center gap-3">
                     <span class="text-sm text-gray-600">
                         <strong>{{ $expenses->count() }}</strong> pending · Total <strong>{{ taka($expenses->sum('amount')) }}</strong>
                     </span>
                     <template x-for="id in selected" :key="id"><input type="hidden" name="ids[]" :value="id"></template>
+                    <button type="button" class="link text-sm lg:hidden" x-show="all.length"
+                            @click="selected = selected.length === all.length ? [] : [...all]"
+                            x-text="selected.length === all.length ? 'Unselect all' : 'Select all'">Select all</button>
                     <button class="btn-success" :disabled="selected.length === 0" :class="selected.length === 0 && 'opacity-50 cursor-not-allowed'">
                         ✓ Approve selected (<span x-text="selected.length"></span>)
                     </button>
@@ -23,7 +26,7 @@
                                        @change="selected = $event.target.checked ? [...all] : []"
                                        :checked="all.length && selected.length === all.length">
                             </th>
-                            <th>Date</th><th>Submitted By</th><th>Category</th><th>Description</th><th>Paid To</th><th>Receipt</th>
+                            <th>Date</th><th>Submitted By</th><th class="col-xl">Category</th><th>Description</th><th class="col-2xl">Paid To</th><th class="col-xl">Receipt</th>
                             <th class="text-right">Amount</th><th class="text-right">Action</th>
                         </tr>
                     </thead>
@@ -34,7 +37,7 @@
                                 <td>{{ $e->expense_date->format('d M Y') }}</td>
                                 <td class="font-medium">{{ $e->user->name }}</td>
                                 <td><span class="badge bg-brand-50 text-brand-700">{{ $e->category->name }}</span></td>
-                                <td class="whitespace-normal max-w-xs">{{ $e->description ?: '—' }}</td>
+                                <td class="whitespace-normal min-w-[10rem] max-w-[13rem] xl:max-w-xs">{{ $e->description ?: '—' }}</td>
                                 <td>{{ $e->paid_to ?: '—' }}</td>
                                 <td>
                                     @if ($e->receipt_path)
@@ -83,10 +86,10 @@
 
     @if ($recent->isNotEmpty())
         <div class="card overflow-hidden">
-            <h3 class="px-6 py-4 border-b font-semibold text-gray-800">Recently Reviewed</h3>
+            <h3 class="px-4 sm:px-6 py-4 border-b border-slate-100 font-semibold text-gray-800">Recently Reviewed</h3>
             <div class="overflow-x-auto">
                 <table class="table">
-                    <thead><tr><th>Reviewed</th><th>Submitted By</th><th>Category</th><th>Status</th><th>Reason</th><th>By</th><th class="text-right">Amount</th></tr></thead>
+                    <thead><tr><th>Reviewed</th><th>Submitted By</th><th class="col-xl">Category</th><th>Status</th><th>Reason</th><th class="col-xl">By</th><th class="text-right">Amount</th></tr></thead>
                     <tbody class="divide-y divide-gray-100">
                         @foreach ($recent as $e)
                             <tr>

@@ -35,7 +35,7 @@
     <div class="card overflow-hidden">
         <div class="overflow-x-auto">
             <table class="table">
-                <thead><tr><th>When</th><th>User</th><th>Action</th><th>What</th><th>Changes</th><th>IP</th></tr></thead>
+                <thead><tr><th>When</th><th>User</th><th>Action</th><th>What</th><th>Changes</th><th class="col-xl">IP</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse ($logs as $log)
                         <tr class="align-top">
@@ -52,7 +52,7 @@
                                     {{ $log->description }}
                                 @endif
                             </td>
-                            <td class="whitespace-normal min-w-[16rem]">
+                            <td class="whitespace-normal min-w-[12rem] xl:min-w-[16rem]">
                                 @if (in_array($log->action, ['updated', 'approved', 'rejected']))
                                     <x-activity-changes :changes="$log->changes" />
                                 @elseif ($log->changes)
@@ -70,6 +70,6 @@
                 </tbody>
             </table>
         </div>
-        <div class="px-6 py-4">{{ $logs->links() }}</div>
+        <div class="px-4 sm:px-6 py-4">{{ $logs->links() }}</div>
     </div>
 </x-page>

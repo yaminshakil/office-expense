@@ -35,10 +35,10 @@
     </div>
 
     <div class="card overflow-hidden">
-        <h3 class="px-6 py-4 border-b font-semibold">Payments</h3>
+        <h3 class="px-4 sm:px-6 py-4 border-b border-slate-100 font-semibold">Payments</h3>
         <div class="overflow-x-auto">
             <table class="table">
-                <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>By</th><th>Status</th><th class="text-right">Amount</th></tr></thead>
+                <thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="col-xl">By</th><th>Status</th><th class="text-right">Amount</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse ($expenses as $e)
                         <tr class="cursor-pointer" onclick="location='{{ route('expenses.show', $e) }}'">
@@ -55,6 +55,6 @@
                 </tbody>
             </table>
         </div>
-        <div class="px-6 py-4">{{ $expenses->links() }}</div>
+        <div class="px-4 sm:px-6 py-4">{{ $expenses->links() }}</div>
     </div>
 </x-page>

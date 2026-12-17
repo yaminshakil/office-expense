@@ -15,7 +15,7 @@
     <div class="card overflow-hidden mb-6">
         <div class="overflow-x-auto">
             <table class="table">
-                <thead><tr><th>Vendor</th><th>Contact</th><th>Phone</th><th>Status</th><th class="text-right">Payments</th><th>Last Paid</th><th class="text-right">Total Paid</th><th></th></tr></thead>
+                <thead><tr><th>Vendor</th><th class="col-xl">Contact</th><th class="col-xl">Phone</th><th>Status</th><th class="text-right">Payments</th><th>Last Paid</th><th class="text-right">Total Paid</th><th></th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse ($vendors as $v)
                         <tr>
@@ -44,7 +44,7 @@
 
     @if ($unlinked->isNotEmpty())
         <div class="card overflow-hidden">
-            <h3 class="px-6 py-4 border-b font-semibold text-gray-800">Payees not yet saved as vendors</h3>
+            <h3 class="px-4 sm:px-6 py-4 border-b border-slate-100 font-semibold text-gray-800">Payees not yet saved as vendors</h3>
             <table class="table">
                 <tbody class="divide-y divide-gray-100">
                     @foreach ($unlinked as $u)

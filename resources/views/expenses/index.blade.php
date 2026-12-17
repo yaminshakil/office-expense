@@ -63,20 +63,20 @@
         </div>
 
         {{-- Phone: card list --}}
-        <x-expense-cards :expenses="$expenses" class="md:hidden" />
+        <x-expense-cards :expenses="$expenses" class="lg:hidden" />
 
         {{-- Tablet & desktop: table --}}
-        <div class="hidden overflow-x-auto md:block">
+        <div class="hidden overflow-x-auto lg:block">
             <table class="table">
                 <thead>
                     <tr>
                         <th>Date</th>
                         <th>Category</th>
                         <th>Description</th>
-                        <th>Paid To</th>
-                        <th>Payment</th>
+                        <th class="col-2xl">Paid To</th>
+                        <th class="col-2xl">Payment</th>
                         <th>Status</th>
-                        @if (auth()->user()->isAdmin())<th>Entered By</th>@endif
+                        @if (auth()->user()->isAdmin())<th class="col-xl">Entered By</th>@endif
                         <th class="text-right">Amount</th>
                         <th></th>
                     </tr>
@@ -86,7 +86,7 @@
                         <tr>
                             <td>{{ $e->expense_date->format('d M Y') }}</td>
                             <td><span class="badge bg-brand-50 text-brand-700">{{ $e->category->name }}</span></td>
-                            <td class="max-w-xs truncate" title="{{ $e->description }}">
+                            <td class="max-w-[11rem] xl:max-w-xs truncate" title="{{ $e->description }}">
                                 {{ \Illuminate\Support\Str::limit($e->description, 40) ?: '—' }}
                                 @if ($e->receipt_path)<x-icon name="paperclip" class="inline h-3.5 w-3.5 text-slate-400" />@endif
                             </td>

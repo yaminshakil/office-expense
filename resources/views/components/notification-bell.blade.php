@@ -14,7 +14,7 @@
         @endif
     </button>
 
-    <div x-show="open" x-transition x-cloak class="absolute right-0 z-50 mt-2 w-80 max-w-[90vw] bg-white rounded-md shadow-lg ring-1 ring-black/5">
+    <div x-show="open" x-transition x-cloak class="fixed inset-x-3 top-16 z-50 bg-white rounded-lg shadow-lg ring-1 ring-black/5 sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-2 sm:w-80">
         <div class="px-4 py-3 border-b flex justify-between items-center">
             <span class="font-semibold text-sm">Notifications</span>
             @if ($unread > 0)

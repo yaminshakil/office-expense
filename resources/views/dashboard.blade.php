@@ -55,10 +55,10 @@
     {{-- Staff: rejected expenses --}}
     @if ($rejected->isNotEmpty())
         <div class="mb-6 card overflow-hidden border border-red-200">
-            <h3 class="px-6 py-3 border-b bg-red-50 font-semibold text-red-800">Not approved — please fix and send again</h3>
+            <h3 class="px-4 sm:px-6 py-3 border-b border-slate-100 bg-red-50 font-semibold text-red-800">Not approved — please fix and send again</h3>
             <ul class="divide-y divide-gray-100 text-sm">
                 @foreach ($rejected as $e)
-                    <li class="px-6 py-3 flex flex-wrap justify-between gap-2">
+                    <li class="px-4 sm:px-6 py-3 flex flex-wrap justify-between gap-2">
                         <span>{{ $e->expense_date->format('d M') }} · {{ taka($e->amount) }} — <span class="text-red-700">{{ $e->rejection_reason }}</span></span>
                         <a href="{{ route('expenses.edit', $e) }}" class="link">Fix and send again</a>
                     </li>
@@ -84,13 +84,13 @@
                 @endforelse
             </div>
             <div class="card overflow-hidden">
-                <div class="px-6 py-4 border-b flex justify-between items-center">
+                <div class="px-4 sm:px-6 py-4 border-b border-slate-100 flex flex-wrap gap-2 justify-between items-center">
                     <h3 class="font-semibold text-gray-800">Bills Due (next 7 days)</h3>
                     <a href="{{ route('recurring.index') }}" class="link text-sm">All &rarr;</a>
                 </div>
                 <ul class="divide-y divide-gray-100 text-sm">
                     @forelse ($dueBills as $b)
-                        <li class="px-6 py-3 flex flex-wrap justify-between items-center gap-2">
+                        <li class="px-4 sm:px-6 py-3 flex flex-wrap justify-between items-center gap-2">
                             <div>
                                 <div class="font-medium">{{ $b->title }} <span class="text-gray-400 font-normal">· {{ $b->category->name }}</span></div>
                                 <div class="text-xs {{ $b->isOverdue() ? 'text-red-600' : 'text-gray-500' }}">
@@ -108,7 +108,7 @@
                             </div>
                         </li>
                     @empty
-                        <li class="px-6 py-8 text-center text-gray-500">No bills due. 👍</li>
+                        <li class="px-4 sm:px-6 py-8 text-center text-gray-500">No bills due. 👍</li>
                     @endforelse
                 </ul>
             </div>
@@ -138,11 +138,11 @@
             <h3 class="card-title">{{ auth()->user()->isAdmin() ? 'Latest expenses' : 'My latest expenses' }}</h3>
             <a href="{{ route('expenses.index') }}" class="link text-sm">See all &rarr;</a>
         </div>
-        <x-expense-cards :expenses="$recent" class="md:hidden"
+        <x-expense-cards :expenses="$recent" class="lg:hidden"
                          :empty="auth()->user()->isAdmin() ? 'No expenses yet.' : 'You have not added any expenses yet.'" />
-        <div class="hidden overflow-x-auto md:block">
+        <div class="hidden overflow-x-auto lg:block">
             <table class="table">
-                <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>By</th><th>Status</th><th class="text-right">Amount</th></tr></thead>
+                <thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="col-xl">By</th><th>Status</th><th class="text-right">Amount</th></tr></thead>
                 <tbody class="divide-y divide-slate-100">
                     @forelse ($recent as $e)
                         <tr class="cursor-pointer" onclick="location='{{ route('expenses.show', $e) }}'">

@@ -17,13 +17,13 @@
     </form>
 
     <div class="card overflow-hidden">
-        <div class="px-6 py-4 border-b flex justify-between text-sm">
+        <div class="px-4 sm:px-6 py-4 border-b border-slate-100 flex flex-wrap gap-2 justify-between text-sm">
             <span class="text-gray-500">{{ $funds->total() }} records</span>
             <span>Total: <strong class="text-lg">{{ taka($filteredTotal) }}</strong></span>
         </div>
         <div class="overflow-x-auto">
             <table class="table">
-                <thead><tr><th>Date</th><th>Source</th><th>Method</th><th>Note</th><th>Added By</th><th class="text-right">Amount</th><th></th></tr></thead>
+                <thead><tr><th>Date</th><th>Source</th><th class="col-xl">Method</th><th>Note</th><th class="col-xl">Added By</th><th class="text-right">Amount</th><th></th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse ($funds as $f)
                         <tr>
@@ -49,6 +49,6 @@
                 </tbody>
             </table>
         </div>
-        <div class="px-6 py-4">{{ $funds->links() }}</div>
+        <div class="px-4 sm:px-6 py-4">{{ $funds->links() }}</div>
     </div>
 </x-page>

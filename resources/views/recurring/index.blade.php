@@ -13,7 +13,7 @@
         <div class="overflow-x-auto">
             <table class="table">
                 <thead>
-                    <tr><th>Title</th><th>Category</th><th>Frequency</th><th>Next Due</th><th>Mode</th><th>Status</th><th class="text-right">Amount</th><th class="text-right">Action</th></tr>
+                    <tr><th>Title</th><th class="col-xl">Category</th><th class="col-xl">Frequency</th><th>Next Due</th><th class="col-2xl">Mode</th><th>Status</th><th class="text-right">Amount</th><th class="text-right">Action</th></tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse ($items as $i)

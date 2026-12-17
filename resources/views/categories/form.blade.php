@@ -19,7 +19,7 @@
                        @checked(old('is_active', $category->is_active))>
                 Active (shown when adding expenses)
             </label>
-            <div class="flex gap-2">
+            <div class="flex flex-col gap-2 sm:flex-row [&>*]:w-full sm:[&>*]:w-auto">
                 <button class="btn-primary">{{ $category->exists ? 'Update' : 'Save' }}</button>
                 <a href="{{ route('categories.index') }}" class="btn-secondary">Cancel</a>
             </div>

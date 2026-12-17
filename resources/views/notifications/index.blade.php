@@ -13,7 +13,7 @@
         <ul class="divide-y divide-gray-100">
             @forelse ($notifications as $n)
                 <li>
-                    <a href="{{ route('notifications.open', $n->id) }}" class="flex gap-4 px-6 py-4 hover:bg-gray-50 {{ $n->read_at ? '' : 'bg-brand-50/40' }}">
+                    <a href="{{ route('notifications.open', $n->id) }}" class="flex gap-4 px-4 sm:px-6 py-4 hover:bg-gray-50 {{ $n->read_at ? '' : 'bg-brand-50/40' }}">
                         <span class="text-xl">{{ $n->data['icon'] ?? '🔔' }}</span>
                         <div class="flex-1 min-w-0">
                             <div class="flex justify-between gap-3">
@@ -26,9 +26,9 @@
                     </a>
                 </li>
             @empty
-                <li class="px-6 py-12 text-center text-gray-500">No notifications yet.</li>
+                <li class="px-4 sm:px-6 py-12 text-center text-gray-500">No notifications yet.</li>
             @endforelse
         </ul>
-        <div class="px-6 py-4">{{ $notifications->links() }}</div>
+        <div class="px-4 sm:px-6 py-4">{{ $notifications->links() }}</div>
     </div>
 </x-page>

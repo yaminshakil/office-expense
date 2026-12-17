@@ -6,7 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="theme-color" content="#04103f">
 
-        <title>{{ isset($title) && trim($title) !== '' ? trim(strip_tags($title)).' · ' : '' }}{{ config('app.name') }}</title>
+        <title>{{ isset($title) && trim($title) !== '' ? html_entity_decode(trim(strip_tags($title))).' · ' : '' }}{{ config('app.name') }}</title>
         <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
         <link rel="icon" type="image/png" href="{{ asset('images/favicon-32.png') }}">
         <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
@@ -68,13 +68,13 @@
             {{-- Phones: quick "add expense" button always within thumb reach --}}
             @unless (request()->routeIs('expenses.create', 'expenses.edit'))
                 <a href="{{ route('expenses.create') }}"
-                   class="fixed bottom-5 right-5 z-30 flex h-14 items-center gap-2 rounded-full bg-gold-400 pl-4 pr-5 font-semibold text-brand-950 shadow-lg ring-4 ring-white/70 active:scale-95 md:hidden"
+                   class="fixed bottom-5 right-5 z-30 flex h-14 items-center gap-2 rounded-full bg-gold-400 pl-4 pr-5 font-semibold text-brand-950 shadow-lg ring-4 ring-white/70 active:scale-95 lg:hidden"
                    aria-label="Add expense">
                     <x-icon name="plus" class="h-6 w-6" /> Add
                 </a>
             @endunless
 
-            <footer class="px-4 pt-4 pb-24 text-center text-xs text-slate-400 sm:px-6 md:pb-4 lg:px-8">
+            <footer class="px-4 pt-4 pb-24 text-center text-xs text-slate-400 sm:px-6 lg:pb-4 lg:px-8">
                 {{ config('app.name') }} · Ruvanta Holdings Ltd.
             </footer>
         </div>
