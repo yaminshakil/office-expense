@@ -1,4 +1,4 @@
-<x-page title="Monthly Budget">
+<x-page title="Monthly Budget" subtitle="Set a spending limit for each month. You get a warning at 80% and an alert when it goes over.">
     @php
         $prev = $month->copy()->subMonth()->format('Y-m');
         $next = $month->copy()->addMonth()->format('Y-m');

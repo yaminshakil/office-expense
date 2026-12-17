@@ -1,4 +1,4 @@
-<x-page :title="$fund->exists ? 'Edit Fund' : 'Add Fund (Cash In)'">
+<x-page :title="$fund->exists ? 'Edit Fund' : 'Add Money In'">
     <div class="card card-body max-w-3xl">
         <form method="POST" action="{{ $fund->exists ? route('funds.update', $fund) : route('funds.store') }}" class="grid grid-cols-1 md:grid-cols-2 gap-5">
             @csrf

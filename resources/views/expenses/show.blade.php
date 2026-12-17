@@ -18,15 +18,15 @@
 
     @if ($expense->isRejected())
         <div class="mb-6 border border-red-200 bg-red-50 text-red-800 rounded-md px-4 py-3 text-sm">
-            <strong>Rejected</strong> by {{ $expense->approver?->name }} on {{ $expense->approved_at?->format('d M Y') }}.
+            <strong>Not approved</strong> by {{ $expense->approver?->name }} on {{ $expense->approved_at?->format('d M Y') }}.
             Reason: {{ $expense->rejection_reason }}
             @unless (auth()->user()->isAdmin())
-                <br>Edit the expense to fix it and it will be sent for approval again.
+                <br>Press <strong>Edit</strong>, fix it, and it will be sent to the admin again.
             @endunless
         </div>
     @elseif ($expense->isPending())
         <div class="mb-6 border border-amber-200 bg-amber-50 text-amber-800 rounded-md px-4 py-3 text-sm">
-            ⏳ Waiting for admin approval. It is not counted in the balance or reports yet.
+            Waiting for an admin to approve. It is not counted in the totals yet.
         </div>
     @endif
 
@@ -47,7 +47,7 @@
                 <div><dt class="text-gray-500">Entered By</dt><dd class="font-medium">{{ $expense->user->name }}</dd></div>
                 <div>
                     <dt class="text-gray-500">Status</dt>
-                    <dd><span class="badge {{ $expense->status_badge_class }}">{{ ucfirst($expense->status) }}</span></dd>
+                    <dd><span class="badge {{ $expense->status_badge_class }}">{{ $expense->status_label }}</span></dd>
                 </div>
                 <div>
                     <dt class="text-gray-500">{{ $expense->isRejected() ? 'Rejected By' : 'Approved By' }}</dt>

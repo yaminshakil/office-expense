@@ -1,10 +1,23 @@
-<x-page title="Dashboard">
-    <x-slot name="actions">
-        <a href="{{ route('expenses.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add Expense</a>
-        @if (auth()->user()->isAdmin())
-            <a href="{{ route('funds.create') }}" class="btn-accent"><x-icon name="wallet" class="h-4 w-4" /> Add Fund</a>
-        @endif
-    </x-slot>
+<x-page title="Dashboard" :subtitle="'Hello, '.auth()->user()->name.'! Here is your spending at a glance.'">
+    @if (auth()->user()->isAdmin())
+        <x-slot name="actions">
+            <a href="{{ route('expenses.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add Expense</a>
+            <a href="{{ route('funds.create') }}" class="btn-accent"><x-icon name="wallet" class="h-4 w-4" /> Add Money In</a>
+        </x-slot>
+    @else
+        {{-- Staff: the one thing they come here to do --}}
+        <a href="{{ route('expenses.create') }}"
+           class="mb-6 flex items-center gap-4 rounded-xl bg-brand-900 p-5 text-white shadow-sm transition hover:bg-brand-800 sm:p-6">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold-400 text-brand-950">
+                <x-icon name="plus" class="h-7 w-7" />
+            </span>
+            <span class="min-w-0 flex-1">
+                <span class="block text-lg font-bold">Add an expense</span>
+                <span class="block text-sm text-brand-200">Spent money for the office? Enter it here. It takes less than a minute.</span>
+            </span>
+            <x-icon name="chevron-right" class="hidden h-6 w-6 text-brand-300 sm:block" />
+        </a>
+    @endif
 
     @php
         $diff = $stats['last_month'] > 0 ? (($stats['month'] - $stats['last_month']) / $stats['last_month']) * 100 : null;
@@ -14,10 +27,10 @@
         @if ($balance !== null)
             <x-stat-card label="Current Balance" :value="taka($balance)" :color="$balance < 0 ? 'rose' : 'emerald'" icon="wallet"
                          class="col-span-2 md:col-span-1 {{ $balance < 0 ? '!border-rose-300' : '' }}"
-                         :hint="$balance < 0 ? 'Fund is negative!' : 'Funds minus approved expenses'" />
+                         :hint="$balance < 0 ? 'Not enough money — add Money In' : 'Money in minus approved expenses'" />
         @endif
-        <x-stat-card label="Today" :value="taka($stats['today'])" color="sky" icon="clock" />
-        <x-stat-card label="This Month" :value="taka($stats['month'])" color="brand" icon="calendar"
+        <x-stat-card :label="$balance === null ? 'My spending today' : 'Today'" :value="taka($stats['today'])" color="sky" icon="clock" />
+        <x-stat-card :label="$balance === null ? 'My spending this month' : 'This Month'" :value="taka($stats['month'])" color="brand" icon="calendar"
                      :hint="$diff === null ? null : (($diff >= 0 ? '▲ ' : '▼ ').number_format(abs($diff), 1).'% vs last month')" />
         <x-stat-card label="Last Month" :value="taka($stats['last_month'])" color="amber" icon="calendar" />
         <x-stat-card label="This Year" :value="taka($stats['year'])" color="rose" icon="chart" />
@@ -42,12 +55,12 @@
     {{-- Staff: rejected expenses --}}
     @if ($rejected->isNotEmpty())
         <div class="mb-6 card overflow-hidden border border-red-200">
-            <h3 class="px-6 py-3 border-b bg-red-50 font-semibold text-red-800">Rejected — please fix and resubmit</h3>
+            <h3 class="px-6 py-3 border-b bg-red-50 font-semibold text-red-800">Not approved — please fix and send again</h3>
             <ul class="divide-y divide-gray-100 text-sm">
                 @foreach ($rejected as $e)
                     <li class="px-6 py-3 flex flex-wrap justify-between gap-2">
                         <span>{{ $e->expense_date->format('d M') }} · {{ taka($e->amount) }} — <span class="text-red-700">{{ $e->rejection_reason }}</span></span>
-                        <a href="{{ route('expenses.edit', $e) }}" class="link">Fix &amp; resubmit</a>
+                        <a href="{{ route('expenses.edit', $e) }}" class="link">Fix and send again</a>
                     </li>
                 @endforeach
             </ul>
@@ -102,6 +115,7 @@
         </div>
     @endif
 
+    @if (auth()->user()->isAdmin())
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         <div class="card card-body lg:col-span-2">
             <h3 class="font-semibold text-gray-800 mb-4">Monthly Expense (last 12 months)</h3>
@@ -117,22 +131,26 @@
         </div>
     </div>
 
+    @endif
+
     <div class="card overflow-hidden">
-        <div class="px-6 py-4 border-b flex justify-between items-center">
-            <h3 class="font-semibold text-gray-800">Recent Expenses</h3>
-            <a href="{{ route('expenses.index') }}" class="link text-sm">View all &rarr;</a>
+        <div class="card-header">
+            <h3 class="card-title">{{ auth()->user()->isAdmin() ? 'Latest expenses' : 'My latest expenses' }}</h3>
+            <a href="{{ route('expenses.index') }}" class="link text-sm">See all &rarr;</a>
         </div>
-        <div class="overflow-x-auto">
+        <x-expense-cards :expenses="$recent" class="md:hidden"
+                         :empty="auth()->user()->isAdmin() ? 'No expenses yet.' : 'You have not added any expenses yet.'" />
+        <div class="hidden overflow-x-auto md:block">
             <table class="table">
                 <thead><tr><th>Date</th><th>Category</th><th>Description</th><th>By</th><th>Status</th><th class="text-right">Amount</th></tr></thead>
-                <tbody class="divide-y divide-gray-100">
+                <tbody class="divide-y divide-slate-100">
                     @forelse ($recent as $e)
                         <tr class="cursor-pointer" onclick="location='{{ route('expenses.show', $e) }}'">
                             <td>{{ $e->expense_date->format('d M Y') }}</td>
                             <td><span class="badge bg-brand-50 text-brand-700">{{ $e->category->name }}</span></td>
                             <td>{{ \Illuminate\Support\Str::limit($e->description, 50) ?: '—' }}</td>
                             <td>{{ $e->user->name }}</td>
-                            <td><span class="badge {{ $e->status_badge_class }}">{{ ucfirst($e->status) }}</span></td>
+                            <td><span class="badge {{ $e->status_badge_class }}">{{ $e->status_label }}</span></td>
                             <td class="text-right font-semibold">{{ taka($e->amount) }}</td>
                         </tr>
                     @empty
@@ -145,14 +163,15 @@
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            if (! document.getElementById('monthlyChart')) return;
             const fmt = v => '৳ ' + Number(v).toLocaleString('en-IN');
-            const palette = ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#0ea5e9', '#8b5cf6', '#ec4899', '#14b8a6', '#84cc16', '#64748b'];
+            const palette = ['#19296b', '#fbcc42', '#f59e0b', '#ef4444', '#0ea5e9', '#8b5cf6', '#ec4899', '#14b8a6', '#84cc16', '#64748b'];
 
             new Chart(document.getElementById('monthlyChart'), {
                 type: 'bar',
                 data: {
                     labels: @json($monthly->keys()),
-                    datasets: [{ label: 'Expense', data: @json($monthly->values()), backgroundColor: '#6366f1', borderRadius: 4 }],
+                    datasets: [{ label: 'Expense', data: @json($monthly->values()), backgroundColor: '#223681', borderRadius: 4 }],
                 },
                 options: {
                     maintainAspectRatio: false,

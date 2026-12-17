@@ -1,6 +1,6 @@
-<x-page title="Recurring Expenses">
+<x-page title="Regular Bills" subtitle="Bills that come again and again, like rent or internet. You get a reminder when one is due.">
     <x-slot name="actions">
-        <a href="{{ route('recurring.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add Recurring</a>
+        <a href="{{ route('recurring.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add Regular Bill</a>
     </x-slot>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">

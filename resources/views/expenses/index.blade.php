@@ -1,4 +1,4 @@
-<x-page title="Expenses">
+<x-page :title="auth()->user()->isAdmin() ? 'Expenses' : 'My Expenses'" subtitle="Every expense entered. Tap one to see details.">
     <x-slot name="actions">
         <a href="{{ route('expenses.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add Expense</a>
     </x-slot>
@@ -63,31 +63,7 @@
         </div>
 
         {{-- Phone: card list --}}
-        <ul class="divide-y divide-slate-100 md:hidden">
-            @forelse ($expenses as $e)
-                <li>
-                    <a href="{{ route('expenses.show', $e) }}" class="flex items-start gap-3 px-4 py-3.5 active:bg-slate-50">
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-2">
-                                <span class="truncate font-medium text-slate-900">{{ $e->description ?: $e->category->name }}</span>
-                                @if ($e->receipt_path)<x-icon name="paperclip" class="h-3.5 w-3.5 shrink-0 text-slate-400" />@endif
-                                @if ($e->recurring_expense_id)<x-icon name="repeat" class="h-3.5 w-3.5 shrink-0 text-slate-400" />@endif
-                            </div>
-                            <div class="mt-0.5 truncate text-xs text-slate-500">
-                                {{ $e->expense_date->format('d M Y') }} · {{ $e->category->name }}{{ $e->paid_to ? ' · '.$e->paid_to : '' }}
-                                @if (auth()->user()->isAdmin()) · {{ $e->user->name }}@endif
-                            </div>
-                        </div>
-                        <div class="shrink-0 text-right">
-                            <div class="font-semibold text-slate-900">{{ taka($e->amount) }}</div>
-                            <span class="badge mt-1 {{ $e->status_badge_class }}">{{ ucfirst($e->status) }}</span>
-                        </div>
-                    </a>
-                </li>
-            @empty
-                <li class="px-4 py-10 text-center text-sm text-slate-500">No expenses found.</li>
-            @endforelse
-        </ul>
+        <x-expense-cards :expenses="$expenses" class="md:hidden" />
 
         {{-- Tablet & desktop: table --}}
         <div class="hidden overflow-x-auto md:block">
@@ -117,7 +93,7 @@
                             <td>{{ $e->paid_to ?: '—' }}</td>
                             <td>{{ $e->payment_method_label }}</td>
                             <td>
-                                <span class="badge {{ $e->status_badge_class }}" title="{{ $e->rejection_reason }}">{{ ucfirst($e->status) }}</span>
+                                <span class="badge {{ $e->status_badge_class }}" title="{{ $e->rejection_reason }}">{{ $e->status_label }}</span>
                                 @if ($e->recurring_expense_id)<x-icon name="repeat" class="inline h-3.5 w-3.5 text-slate-400" />@endif
                             </td>
                             @if (auth()->user()->isAdmin())<td>{{ $e->user->name }}</td>@endif

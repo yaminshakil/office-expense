@@ -33,7 +33,7 @@ class FundController extends Controller
     {
         Fund::create($this->validated($request) + ['user_id' => $request->user()->id]);
 
-        return redirect()->route('funds.index')->with('success', 'Fund added.');
+        return redirect()->route('funds.index')->with('success', 'Money In added.');
     }
 
     public function edit(Fund $fund)
@@ -45,14 +45,14 @@ class FundController extends Controller
     {
         $fund->update($this->validated($request));
 
-        return redirect()->route('funds.index')->with('success', 'Fund updated.');
+        return redirect()->route('funds.index')->with('success', 'Money In updated.');
     }
 
     public function destroy(Fund $fund)
     {
         $fund->delete();
 
-        return redirect()->route('funds.index')->with('success', 'Fund deleted.');
+        return redirect()->route('funds.index')->with('success', 'Money In deleted.');
     }
 
     private function validated(Request $request): array

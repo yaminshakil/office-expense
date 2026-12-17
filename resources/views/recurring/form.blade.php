@@ -1,4 +1,4 @@
-<x-page :title="$item->exists ? 'Edit Recurring Expense' : 'Add Recurring Expense'">
+<x-page :title="$item->exists ? 'Edit Regular Bill' : 'Add Regular Bill'">
     <div class="card card-body max-w-3xl">
         <form method="POST" action="{{ $item->exists ? route('recurring.update', $item) : route('recurring.store') }}"
               class="grid grid-cols-1 md:grid-cols-2 gap-5">

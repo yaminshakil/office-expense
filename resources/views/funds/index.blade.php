@@ -1,6 +1,6 @@
-<x-page title="Funds (Cash In)">
+<x-page title="Money In" subtitle="Money given to the office for spending. Balance = money in − approved expenses.">
     <x-slot name="actions">
-        <a href="{{ route('funds.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add Fund</a>
+        <a href="{{ route('funds.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add Money In</a>
     </x-slot>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">

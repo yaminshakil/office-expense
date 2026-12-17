@@ -65,7 +65,16 @@
                 {{ $slot }}
             </main>
 
-            <footer class="px-4 py-4 text-center text-xs text-slate-400 sm:px-6 lg:px-8">
+            {{-- Phones: quick "add expense" button always within thumb reach --}}
+            @unless (request()->routeIs('expenses.create', 'expenses.edit'))
+                <a href="{{ route('expenses.create') }}"
+                   class="fixed bottom-5 right-5 z-30 flex h-14 items-center gap-2 rounded-full bg-gold-400 pl-4 pr-5 font-semibold text-brand-950 shadow-lg ring-4 ring-white/70 active:scale-95 md:hidden"
+                   aria-label="Add expense">
+                    <x-icon name="plus" class="h-6 w-6" /> Add
+                </a>
+            @endunless
+
+            <footer class="px-4 pt-4 pb-24 text-center text-xs text-slate-400 sm:px-6 md:pb-4 lg:px-8">
                 {{ config('app.name') }} · Ruvanta Holdings Ltd.
             </footer>
         </div>

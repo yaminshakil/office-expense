@@ -1,4 +1,4 @@
-<x-page title="Pending Approvals">
+<x-page title="To Approve" subtitle="Staff expenses waiting for you. Approve them to count them, or send them back with a reason.">
     <div x-data="{ selected: [], rejectId: null, rejectUrl: '', all: @js($expenses->pluck('id')) }"
          x-init="$watch('rejectId', v => v && setTimeout(() => { $refs.reason.value = ''; $refs.reason.focus() }, 50))">
         <div class="card overflow-hidden mb-8">
@@ -93,7 +93,7 @@
                                 <td>{{ $e->approved_at?->format('d M Y h:i A') }}</td>
                                 <td>{{ $e->user->name }}</td>
                                 <td>{{ $e->category->name }}</td>
-                                <td><span class="badge {{ $e->status_badge_class }}">{{ ucfirst($e->status) }}</span></td>
+                                <td><span class="badge {{ $e->status_badge_class }}">{{ $e->status_label }}</span></td>
                                 <td class="whitespace-normal">{{ $e->rejection_reason ?: '—' }}</td>
                                 <td>{{ $e->approver?->name }}</td>
                                 <td class="text-right font-semibold">{{ taka($e->amount) }}</td>

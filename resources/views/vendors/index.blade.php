@@ -1,4 +1,4 @@
-<x-page title="Vendors">
+<x-page title="Shops & Vendors" subtitle="Places and people the office pays. Pick one when adding an expense.">
     <x-slot name="actions">
         <a href="{{ route('vendors.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add Vendor</a>
     </x-slot>

@@ -68,7 +68,7 @@ class ExpenseController extends Controller
 
         return redirect()
             ->route($request->boolean('add_another') ? 'expenses.create' : 'expenses.index')
-            ->with('success', $user->isAdmin() ? 'Expense saved.' : 'Expense submitted for approval.')
+            ->with('success', $user->isAdmin() ? 'Expense saved.' : 'Saved! An admin will check it soon.')
             ->with('warning', $this->budgetWarnings($expense));
     }
 
@@ -122,7 +122,7 @@ class ExpenseController extends Controller
         }
 
         return redirect()->route('expenses.index')
-            ->with('success', $request->user()->isAdmin() ? 'Expense updated.' : 'Expense updated and sent for approval.')
+            ->with('success', $request->user()->isAdmin() ? 'Expense updated.' : 'Saved and sent to the admin again.')
             ->with('warning', $this->budgetWarnings($expense));
     }
 

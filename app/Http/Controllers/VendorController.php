@@ -89,7 +89,7 @@ class VendorController extends Controller
     public function destroy(Vendor $vendor)
     {
         if ($vendor->expenses()->exists() || $vendor->recurringExpenses()->exists()) {
-            return back()->with('error', 'This vendor has expenses. Deactivate it instead of deleting.');
+            return back()->with('error', 'This vendor is already used, so it cannot be deleted. Turn it off instead.');
         }
 
         $vendor->delete();

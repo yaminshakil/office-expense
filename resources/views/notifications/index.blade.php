@@ -1,4 +1,4 @@
-<x-page title="Notifications">
+<x-page title="Notifications" subtitle="Updates about your expenses, approvals and bills.">
     <x-slot name="actions">
         @if (auth()->user()->unreadNotifications()->exists())
             <form method="POST" action="{{ route('notifications.read-all') }}">

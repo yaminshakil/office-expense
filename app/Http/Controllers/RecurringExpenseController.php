@@ -49,7 +49,7 @@ class RecurringExpenseController extends Controller
 
         RecurringExpense::create($data);
 
-        return redirect()->route('recurring.index')->with('success', 'Recurring expense added.');
+        return redirect()->route('recurring.index')->with('success', 'Regular bill added.');
     }
 
     public function edit(RecurringExpense $recurring)
@@ -67,7 +67,7 @@ class RecurringExpenseController extends Controller
 
         $recurring->update($data);
 
-        return redirect()->route('recurring.index')->with('success', 'Recurring expense updated.');
+        return redirect()->route('recurring.index')->with('success', 'Regular bill updated.');
     }
 
     public function destroy(RecurringExpense $recurring)
@@ -75,7 +75,7 @@ class RecurringExpenseController extends Controller
         // Expenses already created stay; they just lose the link.
         $recurring->delete();
 
-        return redirect()->route('recurring.index')->with('success', 'Recurring expense deleted. Past expenses are kept.');
+        return redirect()->route('recurring.index')->with('success', 'Regular bill deleted. Past expenses are kept.');
     }
 
     /** Record the current due bill as an expense now. */

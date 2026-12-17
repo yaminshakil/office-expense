@@ -20,9 +20,9 @@ class Expense extends Model
     ];
 
     public const STATUSES = [
-        'pending' => 'Pending',
+        'pending' => 'Waiting',
         'approved' => 'Approved',
-        'rejected' => 'Rejected',
+        'rejected' => 'Not approved',
     ];
 
     protected $fillable = [
@@ -97,6 +97,12 @@ class Expense extends Model
     public function isRejected(): bool
     {
         return $this->status === 'rejected';
+    }
+
+    /** Plain-language status for people, e.g. "Waiting" instead of "pending". */
+    public function getStatusLabelAttribute(): string
+    {
+        return self::STATUSES[$this->status] ?? ucfirst($this->status);
     }
 
     public function getStatusBadgeClassAttribute(): string

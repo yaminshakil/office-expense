@@ -1,6 +1,6 @@
-<x-page title="Expense Categories">
+<x-page title="Expense Types" subtitle="Groups like Tea & Snacks or Transport. Staff choose one for every expense.">
     <x-slot name="actions">
-        <a href="{{ route('categories.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add Category</a>
+        <a href="{{ route('categories.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add Expense Type</a>
     </x-slot>
 
     <div class="card overflow-hidden">

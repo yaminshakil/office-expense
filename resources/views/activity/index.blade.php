@@ -1,4 +1,4 @@
-<x-page title="Activity Log">
+<x-page title="Activity History" subtitle="Who did what, and when.">
     <x-filters grid="grid-cols-2 sm:grid-cols-3 xl:grid-cols-6" :reset="route('activity.index')">
         <div><label class="label">From</label><input type="date" name="from" value="{{ request('from') }}" class="input"></div>
         <div><label class="label">To</label><input type="date" name="to" value="{{ request('to') }}" class="input"></div>

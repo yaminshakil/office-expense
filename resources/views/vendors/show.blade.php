@@ -46,7 +46,7 @@
                             <td>{{ $e->category->name }}</td>
                             <td>{{ \Illuminate\Support\Str::limit($e->description, 50) ?: '—' }}</td>
                             <td>{{ $e->user->name }}</td>
-                            <td><span class="badge {{ $e->status_badge_class }}">{{ ucfirst($e->status) }}</span></td>
+                            <td><span class="badge {{ $e->status_badge_class }}">{{ $e->status_label }}</span></td>
                             <td class="text-right font-semibold">{{ taka($e->amount) }}</td>
                         </tr>
                     @empty

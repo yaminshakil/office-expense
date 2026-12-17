@@ -1,4 +1,4 @@
-<x-page title="Users">
+<x-page title="Users" subtitle="People who can sign in. Staff add expenses; admins approve and manage everything.">
     <x-slot name="actions">
         <a href="{{ route('users.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> Add User</a>
     </x-slot>

@@ -48,7 +48,7 @@ class ApprovalController extends Controller
         ]);
         $this->notifySubmitter($request, $expense);
 
-        return back()->with('success', 'Expense rejected.');
+        return back()->with('success', 'Sent back to the staff member with your reason.');
     }
 
     public function bulkApprove(Request $request)

@@ -7,20 +7,20 @@
         ],
     ];
     if ($user->isAdmin()) {
-        $sections[null][] = ['approvals.index', 'approvals.*', 'check-circle', 'Approvals', $pendingApprovals];
+        $sections[null][] = ['approvals.index', 'approvals.*', 'check-circle', 'To Approve', $pendingApprovals];
         $sections['Money'] = [
-            ['funds.index', 'funds.*', 'wallet', 'Funds'],
+            ['funds.index', 'funds.*', 'wallet', 'Money In'],
             ['budgets.index', 'budgets.*', 'target', 'Budgets'],
-            ['recurring.index', 'recurring.*', 'repeat', 'Recurring Bills'],
+            ['recurring.index', 'recurring.*', 'repeat', 'Regular Bills'],
         ];
         $sections['Manage'] = [
-            ['vendors.index', 'vendors.*', 'store', 'Vendors'],
-            ['categories.index', 'categories.*', 'tag', 'Categories'],
+            ['vendors.index', 'vendors.*', 'store', 'Shops & Vendors'],
+            ['categories.index', 'categories.*', 'tag', 'Expense Types'],
             ['users.index', 'users.*', 'users', 'Users'],
         ];
         $sections['Insights'] = [
             ['reports.index', 'reports.*', 'chart', 'Reports'],
-            ['activity.index', 'activity.*', 'activity', 'Activity Log'],
+            ['activity.index', 'activity.*', 'activity', 'Activity History'],
         ];
     }
     $sections['Account'] = [

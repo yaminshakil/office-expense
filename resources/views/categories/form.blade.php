@@ -1,4 +1,4 @@
-<x-page :title="$category->exists ? 'Edit Category' : 'Add Category'">
+<x-page :title="$category->exists ? 'Edit Expense Type' : 'Add Expense Type'">
     <div class="card card-body max-w-xl">
         <form method="POST" action="{{ $category->exists ? route('categories.update', $category) : route('categories.store') }}" class="space-y-5">
             @csrf

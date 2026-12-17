@@ -1,4 +1,4 @@
-<x-page title="Expense Report">
+<x-page title="Reports" subtitle="Choose a time period, then download as PDF or Excel.">
     <x-slot name="actions">
         <a href="{{ route('reports.pdf', request()->query()) }}" class="btn-danger"><x-icon name="download" class="h-4 w-4" /> PDF</a>
         <a href="{{ route('reports.excel', request()->query()) }}" class="btn-success"><x-icon name="download" class="h-4 w-4" /> Excel</a>
