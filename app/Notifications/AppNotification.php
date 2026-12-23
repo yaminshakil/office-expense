@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
@@ -38,22 +39,29 @@ abstract class AppNotification extends Notification
     {
         $mail = (new MailMessage)
             ->subject($this->title().' — '.config('app.name'))
-            ->greeting('Hello '.$notifiable->name.',')
+            ->greeting(__('Hello :name,', ['name' => $notifiable->name]))
             ->line($this->message());
 
         foreach ($this->mailLines() as $line) {
             $mail->line($line);
         }
 
-        return $mail->action('Open in '.config('app.name'), $this->url())
+        return $mail->action(__('Open in :app', ['app' => config('app.name')]), $this->url())
             ->salutation('— '.config('app.name'));
+    }
+
+    /** Title or message of a stored notification in the current language. */
+    public static function text(DatabaseNotification $notification, string $field): string
+    {
+        return $notification->data[app()->getLocale()][$field] ?? $notification->data[$field] ?? '';
     }
 
     public function toArray(object $notifiable): array
     {
         return [
-            'title' => $this->title(),
-            'message' => $this->message(),
+            ...in_locale('en', fn () => ['title' => $this->title(), 'message' => $this->message()]),
+            // Kept in both languages, so the list follows the reader's current choice.
+            'bn' => in_locale('bn', fn () => ['title' => $this->title(), 'message' => $this->message()]),
             'url' => $this->url(),
             'icon' => $this->icon(),
         ];

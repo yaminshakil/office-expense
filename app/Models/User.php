@@ -4,11 +4,12 @@ namespace App\Models;
 
 use App\Models\Concerns\LogsActivity;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable
+class User extends Authenticatable implements HasLocalePreference
 {
     use LogsActivity;
 
@@ -37,6 +38,15 @@ class User extends Authenticatable
     ];
 
     public const ROLES = ['admin' => 'Admin', 'staff' => 'Staff'];
+
+    /** Languages the app can be shown in, each named in its own language. */
+    public const LOCALES = ['en' => 'English', 'bn' => 'বাংলা'];
+
+    /** Emails go out in the language the user chose. */
+    public function preferredLocale(): ?string
+    {
+        return $this->locale;
+    }
 
     public function isAdmin(): bool
     {
@@ -75,7 +85,7 @@ class User extends Authenticatable
 
     public function activityIgnored(): array
     {
-        return ['updated_at', 'created_at', 'password', 'remember_token', 'email_verified_at'];
+        return ['updated_at', 'created_at', 'password', 'remember_token', 'email_verified_at', 'locale'];
     }
 
     public function activityLabel(): string

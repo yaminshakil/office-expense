@@ -66,7 +66,7 @@ class RecurringExpense extends Model
 
     public function getFrequencyLabelAttribute(): string
     {
-        return self::FREQUENCIES[$this->frequency] ?? ucfirst($this->frequency);
+        return __(self::FREQUENCIES[$this->frequency] ?? ucfirst($this->frequency));
     }
 
     public function isOverdue(): bool

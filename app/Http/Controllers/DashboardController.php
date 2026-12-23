@@ -44,7 +44,7 @@ class DashboardController extends Controller
         $monthly = collect(range(0, 11))->mapWithKeys(function ($i) use ($from, $monthlyRaw) {
             $m = $from->copy()->addMonths($i);
 
-            return [$m->format('M Y') => (float) ($monthlyRaw[$m->format('Y-m')] ?? 0)];
+            return [$m->localFormat('M Y') => (float) ($monthlyRaw[$m->format('Y-m')] ?? 0)];
         });
 
         // This month by category.

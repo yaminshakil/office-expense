@@ -24,6 +24,9 @@ class ReportController extends Controller
 
     public function pdf(Request $request)
     {
+        // The PDF library cannot join Bangla letters correctly, so PDFs stay in English.
+        app()->setLocale('en');
+
         $data = $this->buildReport($request);
 
         return Pdf::loadView('reports.pdf', $data)
@@ -73,14 +76,14 @@ class ReportController extends Controller
             ->map(fn ($g) => ['count' => $g->count(), 'total' => $g->sum('amount')])
             ->sortByDesc('total');
 
-        $byVendor = $expenses->groupBy(fn ($e) => $e->paid_to ?: '(no payee)')
+        $byVendor = $expenses->groupBy(fn ($e) => $e->paid_to ?: __('(no payee)'))
             ->map(fn ($g) => ['count' => $g->count(), 'total' => $g->sum('amount')])
             ->sortByDesc('total')
             ->take(10);
 
         $byMonth = $expenses->groupBy(fn ($e) => $e->expense_date->format('Y-m'))
             ->map(fn ($g, $ym) => [
-                'label' => \Illuminate\Support\Carbon::createFromFormat('Y-m', $ym)->format('F Y'),
+                'label' => \Illuminate\Support\Carbon::createFromFormat('Y-m', $ym)->localFormat('F Y'),
                 'count' => $g->count(),
                 'total' => $g->sum('amount'),
             ]);

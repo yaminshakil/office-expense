@@ -68,7 +68,7 @@ class ExpenseController extends Controller
 
         return redirect()
             ->route($request->boolean('add_another') ? 'expenses.create' : 'expenses.index')
-            ->with('success', $user->isAdmin() ? 'Expense saved.' : 'Saved! An admin will check it soon.')
+            ->with('success', $user->isAdmin() ? __('Expense saved.') : __('Saved! An admin will check it soon.'))
             ->with('warning', $this->budgetWarnings($expense));
     }
 
@@ -122,7 +122,7 @@ class ExpenseController extends Controller
         }
 
         return redirect()->route('expenses.index')
-            ->with('success', $request->user()->isAdmin() ? 'Expense updated.' : 'Saved and sent to the admin again.')
+            ->with('success', $request->user()->isAdmin() ? __('Expense updated.') : __('Saved and sent to the admin again.'))
             ->with('warning', $this->budgetWarnings($expense));
     }
 
@@ -135,7 +135,7 @@ class ExpenseController extends Controller
         }
         $expense->delete();
 
-        return redirect()->route('expenses.index')->with('success', 'Expense deleted.');
+        return redirect()->route('expenses.index')->with('success', __('Expense deleted.'));
     }
 
     private function validated(Request $request): array
@@ -159,7 +159,7 @@ class ExpenseController extends Controller
         $this->authorizeAccess($request, $expense);
 
         if (! $request->user()->isAdmin() && $expense->isApproved()) {
-            abort(403, 'Approved expenses can only be changed by an admin.');
+            abort(403, __('Approved expenses can only be changed by an admin.'));
         }
     }
 

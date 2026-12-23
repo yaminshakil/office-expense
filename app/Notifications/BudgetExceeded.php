@@ -13,19 +13,18 @@ class BudgetExceeded extends AppNotification
 
     public function title(): string
     {
-        return 'Budget exceeded: '.$this->row['label'];
+        return __('Budget exceeded: :name', ['name' => t_name($this->row['label'])]);
     }
 
     public function message(): string
     {
-        return sprintf(
-            '%s budget for %s is over: %s spent of %s (%s%%).',
-            $this->row['label'],
-            $this->month->format('F Y'),
-            taka($this->row['spent']),
-            taka($this->row['budget']),
-            number_format($this->row['percent'], 0)
-        );
+        return __(':name budget for :month is over: :spent spent of :budget (:percent%).', [
+            'name' => t_name($this->row['label']),
+            'month' => $this->month->localFormat('F Y'),
+            'spent' => taka($this->row['spent']),
+            'budget' => taka($this->row['budget']),
+            'percent' => num($this->row['percent'], 0),
+        ]);
     }
 
     public function url(): string

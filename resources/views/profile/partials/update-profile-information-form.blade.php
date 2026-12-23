@@ -51,8 +51,8 @@
             <label class="flex items-start gap-2 text-sm">
                 <input type="checkbox" name="email_notifications" value="1" class="mt-0.5 rounded border-gray-300 text-brand-600"
                        @checked(old('email_notifications', $user->email_notifications))>
-                <span><strong>Email notifications</strong> — also send approvals, budget alerts and bill reminders to my email.
-                    <span class="text-gray-500">(In-app 🔔 notifications are always on.)</span></span>
+                <span><strong>{{ __('Email notifications') }}</strong> — {{ __('also send approvals, budget alerts and bill reminders to my email.') }}
+                    <span class="text-gray-500">{{ __('(In-app 🔔 notifications are always on.)') }}</span></span>
             </label>
         </div>
 

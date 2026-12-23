@@ -13,7 +13,7 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Figtree', '"Hind Siliguri"', ...defaultTheme.fontFamily.sans],
             },
             colors: {
                 // Ruvanta Holdings navy (logo #04103f)

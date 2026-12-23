@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="mb-6">
-        <h1 class="text-xl font-bold text-slate-900">Sign in</h1>
-        <p class="mt-1 text-sm text-slate-500">Welcome back. Please enter your details.</p>
+        <h1 class="text-xl font-bold text-slate-900">{{ __('Sign in') }}</h1>
+        <p class="mt-1 text-sm text-slate-500">{{ __('Welcome back. Please enter your details.') }}</p>
     </div>
 
     <x-auth-session-status class="mb-4" :status="session('status')" />
@@ -24,7 +24,7 @@
             </div>
             <div class="relative mt-1">
                 <x-text-input id="password" class="pe-16" x-bind:type="show ? 'text' : 'password'" type="password" name="password" required autocomplete="current-password" />
-                <button type="button" @click="show = ! show" class="absolute inset-y-0 right-0 px-3 text-xs font-semibold text-slate-500 hover:text-slate-700" x-text="show ? 'Hide' : 'Show'">Show</button>
+                <button type="button" @click="show = ! show" class="absolute inset-y-0 right-0 px-3 text-xs font-semibold text-slate-500 hover:text-slate-700" x-text="show ? {{ Js::from(__('Hide')) }} : {{ Js::from(__('Show')) }}">{{ __('Show') }}</button>
             </div>
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>

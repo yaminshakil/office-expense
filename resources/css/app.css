@@ -36,6 +36,9 @@
     .nav-item-active { @apply bg-white/10 text-white shadow-[inset_3px_0_0_theme(colors.gold.400)]; }
 }
 
+/* Letter spacing pulls joined Bangla letters apart. */
+html[lang='bn'] * { letter-spacing: normal !important; }
+
 [x-cloak] { display: none !important; }
 
 /* Slim dark scrollbar for the sidebar */
@@ -84,6 +87,8 @@
  */
 @media (min-width: 1024px) and (max-width: 1279.98px) {
     .table .col-xl { display: none; }
+    /* Tighter cells, so longer words and amounts still fit. */
+    .table :is(th, td) { padding-left: 0.5rem; padding-right: 0.5rem; }
 }
 @media (min-width: 1024px) and (max-width: 1535.98px) {
     .table .col-2xl { display: none; }

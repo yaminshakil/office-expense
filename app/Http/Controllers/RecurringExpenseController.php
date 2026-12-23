@@ -49,7 +49,7 @@ class RecurringExpenseController extends Controller
 
         RecurringExpense::create($data);
 
-        return redirect()->route('recurring.index')->with('success', 'Regular bill added.');
+        return redirect()->route('recurring.index')->with('success', __('Regular bill added.'));
     }
 
     public function edit(RecurringExpense $recurring)
@@ -67,7 +67,7 @@ class RecurringExpenseController extends Controller
 
         $recurring->update($data);
 
-        return redirect()->route('recurring.index')->with('success', 'Regular bill updated.');
+        return redirect()->route('recurring.index')->with('success', __('Regular bill updated.'));
     }
 
     public function destroy(RecurringExpense $recurring)
@@ -75,18 +75,18 @@ class RecurringExpenseController extends Controller
         // Expenses already created stay; they just lose the link.
         $recurring->delete();
 
-        return redirect()->route('recurring.index')->with('success', 'Regular bill deleted. Past expenses are kept.');
+        return redirect()->route('recurring.index')->with('success', __('Regular bill deleted. Past expenses are kept.'));
     }
 
     /** Record the current due bill as an expense now. */
     public function pay(Request $request, RecurringExpense $recurring)
     {
-        abort_unless($recurring->is_active, 422, 'This recurring expense is inactive.');
+        abort_unless($recurring->is_active, 422, __('This recurring expense is inactive.'));
 
         $expense = $recurring->generateExpense($request->user());
 
         return back()
-            ->with('success', $recurring->title.' paid: '.taka($expense->amount).'. Next due '.$recurring->next_due_date->format('d M Y').'.')
+            ->with('success', __(':title paid: :amount. Next due :date.', ['title' => $recurring->title, 'amount' => taka($expense->amount), 'date' => $recurring->next_due_date->localFormat('d M Y')]))
             ->with('warning', Budget::warningsFor($expense->category_id, $expense->expense_date));
     }
 
@@ -95,7 +95,7 @@ class RecurringExpenseController extends Controller
     {
         $recurring->skip();
 
-        return back()->with('success', $recurring->title.' skipped. Next due '.$recurring->next_due_date->format('d M Y').'.');
+        return back()->with('success', __(':title skipped. Next due :date.', ['title' => $recurring->title, 'date' => $recurring->next_due_date->localFormat('d M Y')]));
     }
 
     private function validated(Request $request, ?RecurringExpense $item = null): array

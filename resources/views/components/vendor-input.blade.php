@@ -9,4 +9,4 @@
         <option value="{{ $name }}"></option>
     @endforeach
 </datalist>
-<p class="text-xs text-gray-500 mt-1">Pick a saved vendor or type a new name.</p>
+<p class="text-xs text-gray-500 mt-1">{{ __('Pick a saved vendor or type a new name.') }}</p>

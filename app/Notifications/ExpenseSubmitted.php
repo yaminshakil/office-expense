@@ -12,20 +12,30 @@ class ExpenseSubmitted extends AppNotification
 
     public function title(): string
     {
-        return $this->resubmitted ? 'Expense resubmitted for approval' : 'New expense needs approval';
+        return $this->resubmitted ? __('Expense resubmitted for approval') : __('New expense needs approval');
     }
 
     public function message(): string
     {
         $e = $this->expense;
 
-        return "{$e->user->name} submitted ".taka($e->amount)." for {$e->category->name}"
-            .($e->paid_to ? " (paid to {$e->paid_to})" : '').' on '.$e->expense_date->format('d M Y').'.';
+        return __(
+            $e->paid_to
+                ? ':name submitted :amount for :category (paid to :payee) on :date.'
+                : ':name submitted :amount for :category on :date.',
+            [
+                'name' => $e->user->name,
+                'amount' => taka($e->amount),
+                'category' => t_name($e->category->name),
+                'payee' => $e->paid_to,
+                'date' => $e->expense_date->localFormat('d M Y'),
+            ]
+        );
     }
 
     protected function mailLines(): array
     {
-        return $this->expense->description ? ['Description: '.$this->expense->description] : [];
+        return $this->expense->description ? [__('Description').': '.$this->expense->description] : [];
     }
 
     public function url(): string

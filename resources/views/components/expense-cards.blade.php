@@ -7,12 +7,12 @@
             <a href="{{ route('expenses.show', $e) }}" class="flex items-start gap-3 px-4 py-3.5 active:bg-slate-50">
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-2">
-                        <span class="truncate font-medium text-slate-900">{{ $e->description ?: $e->category->name }}</span>
+                        <span class="truncate font-medium text-slate-900">{{ $e->description ?: t_name($e->category->name) }}</span>
                         @if ($e->receipt_path)<x-icon name="paperclip" class="h-3.5 w-3.5 shrink-0 text-slate-400" />@endif
                         @if ($e->recurring_expense_id)<x-icon name="repeat" class="h-3.5 w-3.5 shrink-0 text-slate-400" />@endif
                     </div>
                     <div class="mt-0.5 truncate text-xs text-slate-500">
-                        {{ $e->expense_date->format('d M Y') }} · {{ $e->category->name }}{{ $e->paid_to ? ' · '.$e->paid_to : '' }}
+                        {{ $e->expense_date->localFormat('d M Y') }} · {{ t_name($e->category->name) }}{{ $e->paid_to ? ' · '.$e->paid_to : '' }}
                         @if (auth()->user()->isAdmin()) · {{ $e->user->name }}@endif
                     </div>
                 </div>

@@ -31,14 +31,14 @@ class ApprovalController extends Controller
     {
         $this->approveOne($request, $expense);
 
-        return back()->with('success', 'Expense approved: '.taka($expense->amount));
+        return back()->with('success', __('Expense approved: :amount', ['amount' => taka($expense->amount)]));
     }
 
     public function reject(Request $request, Expense $expense)
     {
         $data = $request->validate(['rejection_reason' => ['required', 'string', 'max:255']]);
 
-        abort_unless($expense->isPending(), 422, 'Only pending expenses can be rejected.');
+        abort_unless($expense->isPending(), 422, __('Only pending expenses can be rejected.'));
 
         $expense->update([
             'status' => 'rejected',
@@ -48,7 +48,7 @@ class ApprovalController extends Controller
         ]);
         $this->notifySubmitter($request, $expense);
 
-        return back()->with('success', 'Sent back to the staff member with your reason.');
+        return back()->with('success', __('Sent back to the staff member with your reason.'));
     }
 
     public function bulkApprove(Request $request)
@@ -61,12 +61,12 @@ class ApprovalController extends Controller
         $expenses = Expense::pending()->whereIn('id', $data['ids'])->get();
         $expenses->each(fn ($e) => $this->approveOne($request, $e));
 
-        return back()->with('success', $expenses->count().' expense(s) approved, total '.taka($expenses->sum('amount')).'.');
+        return back()->with('success', __(':count expense(s) approved, total :amount.', ['count' => num($expenses->count()), 'amount' => taka($expenses->sum('amount'))]));
     }
 
     private function approveOne(Request $request, Expense $expense): void
     {
-        abort_unless($expense->isPending(), 422, 'Only pending expenses can be approved.');
+        abort_unless($expense->isPending(), 422, __('Only pending expenses can be approved.'));
 
         $expense->update([
             'status' => 'approved',

@@ -14,7 +14,7 @@ trait LogsActivity
     public static function bootLogsActivity(): void
     {
         static::created(function (Model $model) {
-            ActivityLog::record('created', $model->activityLabel().' created', $model, $model->activityValues($model->getAttributes()));
+            ActivityLog::record('created', self::englishLabel($model).' created', $model, $model->activityValues($model->getAttributes()));
         });
 
         static::updated(function (Model $model) {
@@ -35,12 +35,18 @@ trait LogsActivity
                 $action = $changes['status']['new'];
             }
 
-            ActivityLog::record($action, $model->activityLabel().' '.$action, $model, self::normalise($changes));
+            ActivityLog::record($action, self::englishLabel($model).' '.$action, $model, self::normalise($changes));
         });
 
         static::deleted(function (Model $model) {
-            ActivityLog::record('deleted', $model->activityLabel().' deleted', $model, $model->activityValues($model->getOriginal()));
+            ActivityLog::record('deleted', self::englishLabel($model).' deleted', $model, $model->activityValues($model->getOriginal()));
         });
+    }
+
+    /** The log is stored in English and translated when shown (see ActivityLog). */
+    private static function englishLabel(Model $model): string
+    {
+        return in_locale('en', fn () => $model->activityLabel());
     }
 
     /** Short human label, e.g. "Expense #12 (৳ 500.00)". Override per model if needed. */

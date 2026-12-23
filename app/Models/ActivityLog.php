@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Support\Carbon;
 
 class ActivityLog extends Model
 {
@@ -53,6 +54,37 @@ class ActivityLog extends Model
             'updated' => 'bg-sky-50 text-sky-700',
             default => 'bg-gray-100 text-gray-600',
         };
+    }
+
+    /** The description in the current language. Names the office typed stay as typed. */
+    public function getLocalDescriptionAttribute(): string
+    {
+        $text = (string) $this->description;
+        if (app()->getLocale() === 'en') {
+            return $text;
+        }
+
+        foreach (['logged in' => ':name logged in', 'logged out' => ':name logged out'] as $end => $key) {
+            if (str_ends_with($text, ' '.$end)) {
+                return __($key, ['name' => substr($text, 0, -strlen($end) - 1)]);
+            }
+        }
+        if (str_starts_with($text, 'Failed login for ')) {
+            return __('Failed login for :email', ['email' => substr($text, 17)]);
+        }
+
+        // "Expense #12 (৳ 500.00) approved" → subject + details + action
+        if (! preg_match('/^(\w+)(.*) (created|updated|deleted|approved|rejected)$/su', $text, $m)) {
+            return $text;
+        }
+        $details = $m[2];
+        if ($m[1] === 'Budget') {
+            $details = preg_replace_callback('/^ ([A-Z][a-z]{2} \d{4})/', fn ($d) => ' '.Carbon::parse('1 '.$d[1])->localFormat('F Y'), $details);
+        }
+        // Only our own numbers: "#12" at the start and the amount.
+        $details = preg_replace_callback('/^ #\d+|\(৳ [\d,.]+/u', fn ($d) => num($d[0]), $details);
+
+        return __($m[1]).$details.' — '.__(ucfirst($m[3]));
     }
 
     /** Record an activity for the current user/request. */

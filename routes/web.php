@@ -7,6 +7,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ExpenseController;
 use App\Http\Controllers\FundController;
+use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecurringExpenseController;
@@ -17,6 +18,7 @@ use App\Http\Middleware\GenerateRecurringExpenses;
 use Illuminate\Support\Facades\Route;
 
 Route::redirect('/', '/dashboard');
+Route::post('language', LanguageController::class)->name('language');
 
 Route::middleware(['auth', GenerateRecurringExpenses::class])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');

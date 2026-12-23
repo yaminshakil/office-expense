@@ -17,7 +17,7 @@ class ExpensesExport implements FromArray, WithHeadings, ShouldAutoSize, WithSty
 
     public function headings(): array
     {
-        return ['#', 'Date', 'Category', 'Amount (BDT)', 'Payment Method', 'Paid To', 'Description', 'Entered By'];
+        return ['#', __('Date'), __('Category'), __('Amount (BDT)'), __('Payment Method'), __('Paid To'), __('Description'), __('Entered By')];
     }
 
     public function array(): array
@@ -25,7 +25,7 @@ class ExpensesExport implements FromArray, WithHeadings, ShouldAutoSize, WithSty
         $rows = $this->expenses->values()->map(fn ($e, $i) => [
             $i + 1,
             $e->expense_date->format('d-m-Y'),
-            $e->category->name,
+            t_name($e->category->name),
             (float) $e->amount,
             $e->payment_method_label,
             $e->paid_to,
@@ -33,7 +33,7 @@ class ExpensesExport implements FromArray, WithHeadings, ShouldAutoSize, WithSty
             $e->user->name,
         ])->all();
 
-        $rows[] = ['', '', 'TOTAL', $this->total, '', '', '', ''];
+        $rows[] = ['', '', __('TOTAL'), $this->total, '', '', '', ''];
 
         return $rows;
     }

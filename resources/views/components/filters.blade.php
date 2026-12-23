@@ -8,8 +8,8 @@
 <form method="GET" {{ $attributes->merge(['class' => 'card mb-6']) }} x-data="{ open: {{ $active ? 'true' : 'false' }} }">
     <button type="button" @click="open = ! open" class="flex w-full items-center justify-between px-4 py-3 text-sm font-semibold text-slate-700 md:hidden">
         <span class="flex items-center gap-2">
-            <x-icon name="filter" class="h-4 w-4 text-slate-400" /> Filters
-            @if ($active)<span class="badge bg-brand-100 text-brand-800">{{ $active }}</span>@endif
+            <x-icon name="filter" class="h-4 w-4 text-slate-400" /> {{ __('Filters') }}
+            @if ($active)<span class="badge bg-brand-100 text-brand-800">{{ num($active) }}</span>@endif
         </span>
         <x-icon name="chevron-down" class="h-4 w-4 transition" ::class="open && 'rotate-180'" />
     </button>
@@ -20,8 +20,8 @@
             {{ $slot }}
         </div>
         <div class="mt-4 flex gap-2">
-            <button class="btn-primary flex-1 sm:flex-none"><x-icon name="search" class="h-4 w-4" /> Apply</button>
-            <a href="{{ $reset ?? url()->current() }}" class="btn-secondary flex-1 sm:flex-none">Reset</a>
+            <button class="btn-primary flex-1 sm:flex-none"><x-icon name="search" class="h-4 w-4" /> {{ __('Apply') }}</button>
+            <a href="{{ $reset ?? url()->current() }}" class="btn-secondary flex-1 sm:flex-none">{{ __('Reset') }}</a>
         </div>
     </div>
 </form>

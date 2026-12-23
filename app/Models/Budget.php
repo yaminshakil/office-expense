@@ -71,14 +71,13 @@ class Budget extends Model
     {
         return self::usageFor($date)
             ->filter(fn ($r) => ($r['category_id'] === null || $r['category_id'] === $categoryId) && $r['level'] !== 'ok')
-            ->map(fn ($r) => sprintf(
-                '%s budget for %s: %s of %s used (%s%%).',
-                $r['label'],
-                $date->format('F Y'),
-                taka($r['spent']),
-                taka($r['budget']),
-                number_format($r['percent'], 0)
-            ))
+            ->map(fn ($r) => __(':name budget for :month: :spent of :budget used (:percent%).', [
+                'name' => t_name($r['label']),
+                'month' => $date->localFormat('F Y'),
+                'spent' => taka($r['spent']),
+                'budget' => taka($r['budget']),
+                'percent' => num($r['percent'], 0),
+            ]))
             ->values()
             ->all();
     }

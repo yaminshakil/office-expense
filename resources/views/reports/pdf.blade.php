@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Expense Report</title>
+    <title>{{ __('Expense Report') }}</title>
     <style>
         * { font-family: DejaVu Sans, sans-serif; }
         body { font-size: 10px; color: #222; }
@@ -20,57 +20,56 @@
 </head>
 <body>
     <img src="{{ public_path('images/ruvanta-logo.png') }}" alt="Ruvanta Holdings Ltd." style="height: 38px; margin-bottom: 6px;">
-    <h1>{{ config('app.name') }} — Expense Report</h1>
+    <h1>{{ config('app.name') }} — {{ __('Expense Report') }}</h1>
     <div class="muted">
-        Period: {{ \Illuminate\Support\Carbon::parse($filters['from'])->format('d M Y') }}
-        to {{ \Illuminate\Support\Carbon::parse($filters['to'])->format('d M Y') }}
-        @if ($categoryName) · Category: {{ $categoryName }} @endif
-        @if ($userName) · Entered by: {{ $userName }} @endif
-        @if ($vendorName) · Vendor: {{ $vendorName }} @endif
-        @if (!empty($filters['payment_method'])) · Payment: {{ \App\Models\Expense::PAYMENT_METHODS[$filters['payment_method']] ?? '' }} @endif
-        <br>Approved expenses only. Generated: {{ now()->format('d M Y h:i A') }}
+        {{ __('Period') }}: {{ \Illuminate\Support\Carbon::parse($filters['from'])->localFormat('d M Y') }} – {{ \Illuminate\Support\Carbon::parse($filters['to'])->localFormat('d M Y') }}
+        @if ($categoryName) · {{ __('Category') }}: {{ t_name($categoryName) }} @endif
+        @if ($userName) · {{ __('Entered by') }}: {{ $userName }} @endif
+        @if ($vendorName) · {{ __('Vendor') }}: {{ $vendorName }} @endif
+        @if (!empty($filters['payment_method'])) · {{ __('Payment') }}: {{ __(\App\Models\Expense::PAYMENT_METHODS[$filters['payment_method']] ?? '') }} @endif
+        <br>{{ __('Approved expenses only.') }} {{ __('Generated') }}: {{ now()->localFormat('d M Y h:i A') }}
     </div>
 
     <table class="summary">
         <tr>
             <td>
                 <table>
-                    <tr><th>Total Expense</th><td class="r"><b>{{ taka($total, false) }}</b></td></tr>
-                    <tr><th>Fund Received</th><td class="r">{{ taka($fundIn, false) }}</td></tr>
-                    <tr><th>Net</th><td class="r">{{ taka($fundIn - $total, false) }}</td></tr>
-                    <tr><th>Entries</th><td class="r">{{ $expenses->count() }}</td></tr>
+                    <tr><th>{{ __('Total Expense') }}</th><td class="r"><b>{{ taka($total, false) }}</b></td></tr>
+                    <tr><th>{{ __('Fund Received') }}</th><td class="r">{{ taka($fundIn, false) }}</td></tr>
+                    <tr><th>{{ __('Net') }}</th><td class="r">{{ taka($fundIn - $total, false) }}</td></tr>
+                    <tr><th>{{ __('Entries') }}</th><td class="r">{{ num($expenses->count()) }}</td></tr>
                 </table>
             </td>
             <td>
                 <table>
-                    <tr><th>Category</th><th class="r">Amount</th></tr>
+                    <tr><th>{{ __('Category') }}</th><th class="r">{{ __('Amount') }}</th></tr>
                     @foreach ($byCategory as $name => $r)
-                        <tr><td>{{ $name }}</td><td class="r">{{ taka($r['total'], false) }}</td></tr>
+                        <tr><td>{{ t_name($name) }}</td><td class="r">{{ taka($r['total'], false) }}</td></tr>
                     @endforeach
                 </table>
             </td>
             <td>
                 <table>
-                    <tr><th>Payment Method</th><th class="r">Amount</th></tr>
+                    <tr><th>{{ __('Payment Method') }}</th><th class="r">{{ __('Amount') }}</th></tr>
                     @foreach ($byMethod as $name => $r)
-                        <tr><td>{{ $name }}</td><td class="r">{{ taka($r['total'], false) }}</td></tr>
+                        <tr><td>{{ t_name($name) }}</td><td class="r">{{ taka($r['total'], false) }}</td></tr>
                     @endforeach
                 </table>
             </td>
         </tr>
     </table>
 
-    <h3>Details (amounts in BDT)</h3>
+    <h3>{{ __('Details (amounts in BDT)') }}</h3>
     <table>
         <thead>
-            <tr><th>#</th><th>Date</th><th>Category</th><th>Description</th><th>Paid To</th><th>Payment</th><th>By</th><th class="r">Amount</th></tr>
+            <tr><th>#</th><th>{{ __('Date') }}</th><th>{{ __('Category') }}</th><th>{{ __('Description') }}</th><th>{{ __('Paid To') }}</th><th>{{ __('Payment') }}</th><th>{{ __('By') }}</th><th class="r">{{ __('Amount') }}</th></tr>
         </thead>
         <tbody>
             @foreach ($expenses as $i => $e)
                 <tr>
-                    <td>{{ $i + 1 }}</td>
-                    <td>{{ $e->expense_date->format('d-m-Y') }}</td>
-                    <td>{{ $e->category->name }}</td>
+                    <td>{{ num($i + 1) }}</td>
+                    <td>{{ $e->expense_date->localFormat('d-m-Y') }}</td>
+                    <td>{{ t_name($e->category->name) }}</td>
                     <td>{{ $e->description }}</td>
                     <td>{{ $e->paid_to }}</td>
                     <td>{{ $e->payment_method_label }}</td>
@@ -78,7 +77,7 @@
                     <td class="r">{{ taka($e->amount, false) }}</td>
                 </tr>
             @endforeach
-            <tr class="total"><td colspan="7" class="r">Total</td><td class="r">{{ taka($total, false) }}</td></tr>
+            <tr class="total"><td colspan="7" class="r">{{ __('Total') }}</td><td class="r">{{ taka($total, false) }}</td></tr>
         </tbody>
     </table>
 </body>

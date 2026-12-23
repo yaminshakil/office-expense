@@ -1,12 +1,12 @@
-<x-page title="Notifications" subtitle="Updates about your expenses, approvals and bills.">
+<x-page :title="__('Notifications')" :subtitle="__('Updates about your expenses, approvals and bills.')">
     <x-slot name="actions">
         @if (auth()->user()->unreadNotifications()->exists())
             <form method="POST" action="{{ route('notifications.read-all') }}">
                 @csrf
-                <button class="btn-secondary">Mark all as read</button>
+                <button class="btn-secondary">{{ __('Mark all as read') }}</button>
             </form>
         @endif
-        <a href="{{ route('profile.edit') }}" class="btn-secondary">Email settings</a>
+        <a href="{{ route('profile.edit') }}" class="btn-secondary">{{ __('Email settings') }}</a>
     </x-slot>
 
     <div class="card overflow-hidden">
@@ -17,16 +17,16 @@
                         <span class="text-xl">{{ $n->data['icon'] ?? '🔔' }}</span>
                         <div class="flex-1 min-w-0">
                             <div class="flex justify-between gap-3">
-                                <span class="font-medium {{ $n->read_at ? 'text-gray-700' : 'text-gray-900' }}">{{ $n->data['title'] ?? 'Notification' }}</span>
-                                <span class="text-xs text-gray-400 whitespace-nowrap">{{ $n->created_at->diffForHumans() }}</span>
+                                <span class="font-medium {{ $n->read_at ? 'text-gray-700' : 'text-gray-900' }}">{{ \App\Notifications\AppNotification::text($n, 'title') ?: __('Notification') }}</span>
+                                <span class="text-xs text-gray-400 whitespace-nowrap">{{ num($n->created_at->diffForHumans()) }}</span>
                             </div>
-                            <p class="text-sm text-gray-600">{{ $n->data['message'] ?? '' }}</p>
+                            <p class="text-sm text-gray-600">{{ \App\Notifications\AppNotification::text($n, 'message') }}</p>
                         </div>
                         @unless ($n->read_at)<span class="mt-2 h-2 w-2 rounded-full bg-brand-600 shrink-0"></span>@endunless
                     </a>
                 </li>
             @empty
-                <li class="px-4 sm:px-6 py-12 text-center text-gray-500">No notifications yet.</li>
+                <li class="px-4 sm:px-6 py-12 text-center text-gray-500">{{ __('No notifications yet.') }}</li>
             @endforelse
         </ul>
         <div class="px-4 sm:px-6 py-4">{{ $notifications->links() }}</div>

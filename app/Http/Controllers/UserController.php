@@ -27,7 +27,7 @@ class UserController extends Controller
         $data['email_verified_at'] = now();
         User::create($data);
 
-        return redirect()->route('users.index')->with('success', 'User created.');
+        return redirect()->route('users.index')->with('success', __('User created.'));
     }
 
     public function edit(User $user)
@@ -51,7 +51,7 @@ class UserController extends Controller
 
         $user->update($data);
 
-        return redirect()->route('users.index')->with('success', 'User updated.');
+        return redirect()->route('users.index')->with('success', __('User updated.'));
     }
 
     private function validated(Request $request, ?User $user = null): array

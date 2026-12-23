@@ -27,7 +27,7 @@ class CategoryController extends Controller
     {
         Category::create($this->validated($request));
 
-        return redirect()->route('categories.index')->with('success', 'Expense type added.');
+        return redirect()->route('categories.index')->with('success', __('Expense type added.'));
     }
 
     public function edit(Category $category)
@@ -39,18 +39,18 @@ class CategoryController extends Controller
     {
         $category->update($this->validated($request, $category));
 
-        return redirect()->route('categories.index')->with('success', 'Expense type updated.');
+        return redirect()->route('categories.index')->with('success', __('Expense type updated.'));
     }
 
     public function destroy(Category $category)
     {
         if ($category->expenses()->exists()) {
-            return back()->with('error', 'This expense type is already used, so it cannot be deleted. Turn it off instead.');
+            return back()->with('error', __('This expense type is already used, so it cannot be deleted. Turn it off instead.'));
         }
 
         $category->delete();
 
-        return redirect()->route('categories.index')->with('success', 'Expense type deleted.');
+        return redirect()->route('categories.index')->with('success', __('Expense type deleted.'));
     }
 
     private function validated(Request $request, ?Category $category = null): array

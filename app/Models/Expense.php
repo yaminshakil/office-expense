@@ -102,7 +102,7 @@ class Expense extends Model
     /** Plain-language status for people, e.g. "Waiting" instead of "pending". */
     public function getStatusLabelAttribute(): string
     {
-        return self::STATUSES[$this->status] ?? ucfirst($this->status);
+        return __(self::STATUSES[$this->status] ?? ucfirst($this->status));
     }
 
     public function getStatusBadgeClassAttribute(): string
@@ -116,7 +116,7 @@ class Expense extends Model
 
     public function getPaymentMethodLabelAttribute(): string
     {
-        return self::PAYMENT_METHODS[$this->payment_method] ?? ucfirst($this->payment_method);
+        return __(self::PAYMENT_METHODS[$this->payment_method] ?? ucfirst($this->payment_method));
     }
 
     /**

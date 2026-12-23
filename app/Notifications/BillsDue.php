@@ -13,13 +13,13 @@ class BillsDue extends AppNotification
 
     public function title(): string
     {
-        return $this->bills->count().' bill(s) due';
+        return __(':count bill(s) due', ['count' => num($this->bills->count())]);
     }
 
     public function message(): string
     {
-        return $this->bills->map(fn ($b) => $b->title.' '.taka($b->amount).' ('.$b->next_due_date->format('d M').')')->join(', ')
-            .'. Total '.taka($this->bills->sum('amount')).'.';
+        return $this->bills->map(fn ($b) => $b->title.' '.taka($b->amount).' ('.$b->next_due_date->localFormat('d M').')')->join(', ')
+            .'. '.__('Total').' '.taka($this->bills->sum('amount')).'.';
     }
 
     public function url(): string

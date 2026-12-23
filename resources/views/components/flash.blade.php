@@ -12,7 +12,7 @@
 @if (! empty(session('warning')))
     <div x-data="{ show: true }" x-show="show" class="mb-4 border rounded-md px-4 py-3 text-sm flex justify-between bg-amber-50 text-amber-900 border-amber-300">
         <div>
-            <div class="font-semibold">⚠ Budget alert</div>
+            <div class="font-semibold">⚠ {{ __('Budget alert') }}</div>
             <ul class="list-disc ms-5">
                 @foreach ((array) session('warning') as $w)
                     <li>{{ $w }}</li>

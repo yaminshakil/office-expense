@@ -1,4 +1,4 @@
-<x-page title="My Profile">
+<x-page :title="__('My Profile')">
 
     <div>
         <div class="space-y-6">

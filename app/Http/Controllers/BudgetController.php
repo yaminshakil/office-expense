@@ -64,7 +64,7 @@ class BudgetController extends Controller
         });
 
         return redirect()->route('budgets.index', ['month' => $month->format('Y-m')])
-            ->with('success', 'Budget saved for '.$month->format('F Y').'.');
+            ->with('success', __('Budget saved for :month.', ['month' => $month->localFormat('F Y')]));
     }
 
     /** Copy last month's budgets into this month (overwrites this month). */
@@ -74,7 +74,7 @@ class BudgetController extends Controller
         $previous = Budget::whereDate('month', $month->copy()->subMonth())->get();
 
         if ($previous->isEmpty()) {
-            return back()->with('error', 'No budget found for '.$month->copy()->subMonth()->format('F Y').'.');
+            return back()->with('error', __('No budget found for :month.', ['month' => $month->copy()->subMonth()->localFormat('F Y')]));
         }
 
         DB::transaction(function () use ($month, $previous) {
@@ -85,7 +85,7 @@ class BudgetController extends Controller
         });
 
         return redirect()->route('budgets.index', ['month' => $month->format('Y-m')])
-            ->with('success', 'Copied '.$previous->count().' budget(s) from '.$month->copy()->subMonth()->format('F Y').'.');
+            ->with('success', __('Copied :count budget(s) from :month.', ['count' => num($previous->count()), 'month' => $month->copy()->subMonth()->localFormat('F Y')]));
     }
 
     private function month(?string $value): Carbon

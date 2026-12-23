@@ -41,7 +41,7 @@ class VendorController extends Controller
         $linked = $this->linkMatchingPayees($vendor);
 
         return redirect()->route('vendors.show', $vendor)
-            ->with('success', 'Vendor added.'.($linked ? " {$linked} existing expense(s) linked." : ''));
+            ->with('success', __('Vendor added.').($linked ? ' '.__(':count existing expense(s) linked.', ['count' => num($linked)]) : ''));
     }
 
     public function show(Request $request, Vendor $vendor)
@@ -83,18 +83,18 @@ class VendorController extends Controller
             }
         });
 
-        return redirect()->route('vendors.show', $vendor)->with('success', 'Vendor updated.');
+        return redirect()->route('vendors.show', $vendor)->with('success', __('Vendor updated.'));
     }
 
     public function destroy(Vendor $vendor)
     {
         if ($vendor->expenses()->exists() || $vendor->recurringExpenses()->exists()) {
-            return back()->with('error', 'This vendor is already used, so it cannot be deleted. Turn it off instead.');
+            return back()->with('error', __('This vendor is already used, so it cannot be deleted. Turn it off instead.'));
         }
 
         $vendor->delete();
 
-        return redirect()->route('vendors.index')->with('success', 'Vendor deleted.');
+        return redirect()->route('vendors.index')->with('success', __('Vendor deleted.'));
     }
 
     /** Link old free-text expenses whose payee matches this vendor's name. */
