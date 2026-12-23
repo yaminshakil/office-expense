@@ -42,4 +42,25 @@ function labelTableCells(root = document) {
 window.labelTableCells = labelTableCells;
 document.addEventListener('DOMContentLoaded', () => labelTableCells());
 
+/**
+ * A second click while a form is still being sent would save it twice, or on
+ * the sign-in page fail with "419 Page Expired". Only the first one counts.
+ */
+document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (e.defaultPrevented || form.method !== 'post') return;
+    if (form.dataset.sending) return e.preventDefault();
+
+    form.dataset.sending = '1';
+    e.submitter?.classList.add('opacity-60', 'cursor-wait');
+});
+
+// Coming back with the browser's Back button: forms can be sent again.
+window.addEventListener('pageshow', () => {
+    document.querySelectorAll('form[data-sending]').forEach((form) => {
+        delete form.dataset.sending;
+        form.querySelectorAll('.cursor-wait').forEach((b) => b.classList.remove('opacity-60', 'cursor-wait'));
+    });
+});
+
 Alpine.start();

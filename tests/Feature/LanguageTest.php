@@ -136,7 +136,7 @@ class LanguageTest extends TestCase
         $bangla = json_decode(File::get(lang_path('bn.json')), true, flags: JSON_THROW_ON_ERROR);
         $keys = [];
 
-        foreach ([...File::allFiles(app_path()), ...File::allFiles(resource_path('views'))] as $file) {
+        foreach ([new \Symfony\Component\Finder\SplFileInfo(base_path('bootstrap/app.php'), '', ''), ...File::allFiles(app_path()), ...File::allFiles(resource_path('views'))] as $file) {
             preg_match_all('/__\(\s*(?:\'((?:[^\'\\\\]|\\\\.)*)\'|"((?:[^"\\\\]|\\\\.)*)")/', $file->getContents(), $m, PREG_SET_ORDER);
             foreach ($m as $match) {
                 $keys[] = stripslashes($match[1] !== '' ? $match[1] : $match[2]);
