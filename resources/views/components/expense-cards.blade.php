@@ -13,7 +13,7 @@
                     </div>
                     <div class="mt-0.5 truncate text-xs text-slate-500">
                         {{ $e->expense_date->localFormat('d M Y') }} · {{ t_name($e->category->name) }}{{ $e->paid_to ? ' · '.$e->paid_to : '' }}
-                        @if (auth()->user()->isAdmin()) · {{ $e->user->name }}@endif
+                        @if (auth()->user()->canManage()) · {{ $e->user->name }}@endif
                     </div>
                 </div>
                 <div class="shrink-0 text-right">

@@ -9,10 +9,11 @@ use Illuminate\Http\Request;
 
 class ApprovalController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $expenses = Expense::with(['category', 'user'])
             ->pending()
+            ->reviewableBy($request->user())
             ->oldest('expense_date')
             ->get();
 
@@ -38,6 +39,7 @@ class ApprovalController extends Controller
     {
         $data = $request->validate(['rejection_reason' => ['required', 'string', 'max:255']]);
 
+        $this->authorizeReview($request, $expense);
         abort_unless($expense->isPending(), 422, __('Only pending expenses can be rejected.'));
 
         $expense->update([
@@ -58,7 +60,7 @@ class ApprovalController extends Controller
             'ids.*' => ['integer'],
         ]);
 
-        $expenses = Expense::pending()->whereIn('id', $data['ids'])->get();
+        $expenses = Expense::pending()->reviewableBy($request->user())->with('user')->whereIn('id', $data['ids'])->get();
         $expenses->each(fn ($e) => $this->approveOne($request, $e));
 
         return back()->with('success', __(':count expense(s) approved, total :amount.', ['count' => num($expenses->count()), 'amount' => taka($expenses->sum('amount'))]));
@@ -66,6 +68,7 @@ class ApprovalController extends Controller
 
     private function approveOne(Request $request, Expense $expense): void
     {
+        $this->authorizeReview($request, $expense);
         abort_unless($expense->isPending(), 422, __('Only pending expenses can be approved.'));
 
         $expense->update([
@@ -75,6 +78,11 @@ class ApprovalController extends Controller
             'rejection_reason' => null,
         ]);
         $this->notifySubmitter($request, $expense);
+    }
+
+    private function authorizeReview(Request $request, Expense $expense): void
+    {
+        abort_unless($request->user()->canReview($expense), 403, __('Only an admin can review this expense.'));
     }
 
     private function notifySubmitter(Request $request, Expense $expense): void

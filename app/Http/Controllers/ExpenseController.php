@@ -21,7 +21,7 @@ class ExpenseController extends Controller
 
         $query = Expense::with(['category', 'user'])
             ->filter($filters)
-            ->when(! $request->user()->isAdmin(), fn ($q) => $q->where('user_id', $request->user()->id));
+            ->when(! $request->user()->canManage(), fn ($q) => $q->where('user_id', $request->user()->id));
 
         $total = (clone $query)->sum('amount');
         $expenses = $query->latest('expense_date')->latest('id')->paginate(20)->withQueryString();
@@ -31,7 +31,7 @@ class ExpenseController extends Controller
             'total' => $total,
             'filters' => $filters,
             'categories' => Category::orderBy('name')->get(),
-            'users' => $request->user()->isAdmin() ? User::orderBy('name')->get() : collect(),
+            'users' => $request->user()->canManage() ? User::orderBy('name')->get() : collect(),
         ]);
     }
 
@@ -49,7 +49,7 @@ class ExpenseController extends Controller
         $data = $this->validated($request);
         $data['user_id'] = $user->id;
 
-        // Admin entries are trusted; staff entries wait for approval.
+        // Admin entries are trusted; everyone else's wait for approval.
         if ($user->isAdmin()) {
             $data += ['status' => 'approved', 'approved_by' => $user->id, 'approved_at' => now()];
         } else {
@@ -63,12 +63,12 @@ class ExpenseController extends Controller
         $expense = Expense::create($data);
 
         if ($expense->isPending()) {
-            Notifier::send(Notifier::admins($user), new ExpenseSubmitted($expense));
+            Notifier::send(Notifier::reviewers($expense, $user), new ExpenseSubmitted($expense));
         }
 
         return redirect()
             ->route($request->boolean('add_another') ? 'expenses.create' : 'expenses.index')
-            ->with('success', $user->isAdmin() ? __('Expense saved.') : __('Saved! An admin will check it soon.'))
+            ->with('success', $user->isAdmin() ? __('Expense saved.') : __('Saved! It will be checked soon.'))
             ->with('warning', $this->budgetWarnings($expense));
     }
 
@@ -100,7 +100,7 @@ class ExpenseController extends Controller
         $this->authorizeChange($request, $expense);
         $data = $this->validated($request);
 
-        // A staff member re-submitting a pending/rejected expense sends it back for approval.
+        // Anyone but an admin re-submitting a pending/rejected expense sends it back for approval.
         if (! $request->user()->isAdmin()) {
             $data += ['status' => 'pending', 'rejection_reason' => null, 'approved_by' => null, 'approved_at' => null];
         }
@@ -118,11 +118,11 @@ class ExpenseController extends Controller
         $expense->update($data);
 
         if ($wasRejected && $expense->isPending()) {
-            Notifier::send(Notifier::admins($request->user()), new ExpenseSubmitted($expense, resubmitted: true));
+            Notifier::send(Notifier::reviewers($expense, $request->user()), new ExpenseSubmitted($expense, resubmitted: true));
         }
 
         return redirect()->route('expenses.index')
-            ->with('success', $request->user()->isAdmin() ? __('Expense updated.') : __('Saved and sent to the admin again.'))
+            ->with('success', $request->user()->isAdmin() ? __('Expense updated.') : __('Saved and sent for approval again.'))
             ->with('warning', $this->budgetWarnings($expense));
     }
 
@@ -153,31 +153,31 @@ class ExpenseController extends Controller
         return array_merge($data, \App\Models\Vendor::resolvePayee($data['paid_to'] ?? null));
     }
 
-    /** Staff cannot change an expense once it is approved. */
+    /** Managers see every expense but change only their own; approved ones only an admin can change. */
     private function authorizeChange(Request $request, Expense $expense): void
     {
         $this->authorizeAccess($request, $expense);
 
-        if (! $request->user()->isAdmin() && $expense->isApproved()) {
-            abort(403, __('Approved expenses can only be changed by an admin.'));
-        }
+        abort_unless($request->user()->canChange($expense), 403, $expense->isApproved()
+            ? __('Approved expenses can only be changed by an admin.')
+            : __('You can only change your own expenses.'));
     }
 
-    /** Budget figures are office-wide, so only admins see these alerts. */
+    /** Budget figures are office-wide, so only managers and admins see these alerts. */
     private function budgetWarnings(Expense $expense): array
     {
-        if (! request()->user()?->isAdmin()) {
+        if (! request()->user()?->canManage()) {
             return [];
         }
 
         return Budget::warningsFor($expense->category_id, Carbon::parse($expense->expense_date));
     }
 
-    /** Staff can only see their own expenses; admin can see all. */
+    /** Staff can only see their own expenses; managers and admins see all. */
     private function authorizeAccess(Request $request, Expense $expense): void
     {
         abort_unless(
-            $request->user()->isAdmin() || $expense->user_id === $request->user()->id,
+            $request->user()->canManage() || $expense->user_id === $request->user()->id,
             403
         );
     }

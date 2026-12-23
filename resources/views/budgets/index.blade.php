@@ -13,7 +13,7 @@
             </form>
             <a href="{{ route('budgets.index', ['month' => $next]) }}" class="btn-secondary" aria-label="{{ __('Next month') }}">&rarr;</a>
         </div>
-        @if ($hasPrevious)
+        @if ($hasPrevious && auth()->user()->isAdmin())
             <form method="POST" action="{{ route('budgets.copy') }}"
                   onsubmit="return confirm({{ Js::from(__("Replace this month's budget with the one from :month?", ['month' => $month->copy()->subMonth()->localFormat('F Y')])) }})">
                 @csrf
@@ -23,7 +23,8 @@
         @endif
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 gap-6 {{ auth()->user()->isAdmin() ? 'lg:grid-cols-2' : '' }}">
+        @if (auth()->user()->isAdmin())
         <div class="card card-body">
             <h3 class="font-semibold text-gray-800 mb-1">{{ __('Set Budget') }}</h3>
             <p class="text-xs text-gray-500 mb-4">{{ __('Leave blank (or 0) for no budget. Alerts show at :percent% and when exceeded.', ['percent' => num(\App\Models\Budget::WARNING_PERCENT)]) }}</p>
@@ -47,6 +48,7 @@
                 <div class="pt-2"><button class="btn-primary">{{ __('Save Budget') }}</button></div>
             </form>
         </div>
+        @endif
 
         <div class="card card-body">
             <h3 class="font-semibold text-gray-800 mb-4">{{ __('Budget vs Actual (approved expenses)') }}</h3>

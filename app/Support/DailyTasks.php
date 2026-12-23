@@ -24,7 +24,7 @@ class DailyTasks
         if (Cache::add('bills-due-digest:'.$today->toDateString(), true, $today->copy()->endOfDay())) {
             $bills = RecurringExpense::due($today)->where('auto_create', false)->orderBy('next_due_date')->get();
             if ($bills->isNotEmpty()) {
-                Notifier::send(Notifier::admins(), new BillsDue($bills));
+                Notifier::send(Notifier::managersAndAdmins(), new BillsDue($bills));
                 $reminded = $bills->count();
             }
         }

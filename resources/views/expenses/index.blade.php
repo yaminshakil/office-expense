@@ -1,4 +1,4 @@
-<x-page :title="auth()->user()->isAdmin() ? __('Expenses') : __('My Expenses')" :subtitle="__('Every expense entered. Tap one to see details.')">
+<x-page :title="auth()->user()->canManage() ? __('Expenses') : __('My Expenses')" :subtitle="__('Every expense entered. Tap one to see details.')">
     <x-slot name="actions">
         <a href="{{ route('expenses.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> {{ __('Add Expense') }}</a>
     </x-slot>
@@ -76,7 +76,7 @@
                         <th class="col-2xl">{{ __('Paid To') }}</th>
                         <th class="col-2xl">{{ __('Payment') }}</th>
                         <th>{{ __('Status') }}</th>
-                        @if (auth()->user()->isAdmin())<th class="col-xl">{{ __('Entered By') }}</th>@endif
+                        @if (auth()->user()->canManage())<th class="col-xl">{{ __('Entered By') }}</th>@endif
                         <th class="text-right">{{ __('Amount') }}</th>
                         <th></th>
                     </tr>
@@ -96,12 +96,12 @@
                                 <span class="badge {{ $e->status_badge_class }}" title="{{ $e->rejection_reason }}">{{ $e->status_label }}</span>
                                 @if ($e->recurring_expense_id)<x-icon name="repeat" class="inline h-3.5 w-3.5 text-slate-400" />@endif
                             </td>
-                            @if (auth()->user()->isAdmin())<td>{{ $e->user->name }}</td>@endif
+                            @if (auth()->user()->canManage())<td>{{ $e->user->name }}</td>@endif
                             <td class="text-right font-semibold">{{ taka($e->amount) }}</td>
                             <td class="text-right">
                                 <div class="flex justify-end gap-1">
                                     <a href="{{ route('expenses.show', $e) }}" class="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-brand-700" title="{{ __('View') }}"><x-icon name="eye" class="h-4 w-4" /></a>
-                                    @if (auth()->user()->isAdmin() || ! $e->isApproved())
+                                    @if (auth()->user()->canChange($e))
                                         <a href="{{ route('expenses.edit', $e) }}" class="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-brand-700" title="{{ __('Edit') }}"><x-icon name="edit" class="h-4 w-4" /></a>
                                     @endif
                                 </div>

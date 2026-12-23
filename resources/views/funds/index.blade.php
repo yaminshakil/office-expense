@@ -1,7 +1,9 @@
 <x-page :title="__('Money In')" :subtitle="__('Money given to the office for spending. Balance = money in − approved expenses.')">
-    <x-slot name="actions">
-        <a href="{{ route('funds.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> {{ __('Add Money In') }}</a>
-    </x-slot>
+    @if (auth()->user()->isAdmin())
+        <x-slot name="actions">
+            <a href="{{ route('funds.create') }}" class="btn-primary"><x-icon name="plus" class="h-4 w-4" /> {{ __('Add Money In') }}</a>
+        </x-slot>
+    @endif
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <x-stat-card :label="__('Total Fund Received')" :value="taka($totalIn)" color="emerald" />
@@ -23,7 +25,7 @@
         </div>
         <div class="overflow-x-auto">
             <table class="table">
-                <thead><tr><th>{{ __('Date') }}</th><th>{{ __('Source') }}</th><th class="col-xl">{{ __('Method') }}</th><th>{{ __('Note') }}</th><th class="col-xl">{{ __('Added By') }}</th><th class="text-right">{{ __('Amount') }}</th><th></th></tr></thead>
+                <thead><tr><th>{{ __('Date') }}</th><th>{{ __('Source') }}</th><th class="col-xl">{{ __('Method') }}</th><th>{{ __('Note') }}</th><th class="col-xl">{{ __('Added By') }}</th><th class="text-right">{{ __('Amount') }}</th>@if (auth()->user()->isAdmin())<th></th>@endif</tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse ($funds as $f)
                         <tr>
@@ -33,6 +35,7 @@
                             <td class="max-w-xs truncate">{{ $f->note ?: '—' }}</td>
                             <td>{{ $f->user->name }}</td>
                             <td class="text-right font-semibold text-emerald-700">{{ taka($f->amount) }}</td>
+                            @if (auth()->user()->isAdmin())
                             <td class="text-right">
                                 <div class="flex justify-end gap-3">
                                     <a href="{{ route('funds.edit', $f) }}" class="link">{{ __('Edit') }}</a>
@@ -42,6 +45,7 @@
                                     </form>
                                 </div>
                             </td>
+                            @endif
                         </tr>
                     @empty
                         <tr><td colspan="7" class="text-center py-10 text-gray-500">{{ __('No fund entries.') }}</td></tr>

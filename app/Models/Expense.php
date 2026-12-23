@@ -84,6 +84,16 @@ class Expense extends Model
         return $query->where('expenses.status', 'pending');
     }
 
+    /** Expenses this user may approve or reject (same rule as User::canReview). */
+    public function scopeReviewableBy(Builder $query, User $user): Builder
+    {
+        return match (true) {
+            $user->isAdmin() => $query,
+            $user->isManager() => $query->whereHas('user', fn ($q) => $q->where('role', 'staff')),
+            default => $query->whereRaw('1 = 0'),
+        };
+    }
+
     public function isPending(): bool
     {
         return $this->status === 'pending';

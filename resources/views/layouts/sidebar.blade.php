@@ -3,10 +3,10 @@
     $sections = [
         null => [
             ['dashboard', 'dashboard', 'home', 'Dashboard'],
-            ['expenses.index', 'expenses.*', 'receipt', $user->isAdmin() ? 'Expenses' : 'My Expenses'],
+            ['expenses.index', 'expenses.*', 'receipt', $user->canManage() ? 'Expenses' : 'My Expenses'],
         ],
     ];
-    if ($user->isAdmin()) {
+    if ($user->canManage()) {
         $sections[null][] = ['approvals.index', 'approvals.*', 'check-circle', 'To Approve', $pendingApprovals];
         $sections['Money'] = [
             ['funds.index', 'funds.*', 'wallet', 'Money In'],
@@ -15,13 +15,15 @@
         ];
         $sections['Manage'] = [
             ['vendors.index', 'vendors.*', 'store', 'Shops & Vendors'],
-            ['categories.index', 'categories.*', 'tag', 'Expense Types'],
-            ['users.index', 'users.*', 'users', 'Users'],
         ];
         $sections['Insights'] = [
             ['reports.index', 'reports.*', 'chart', 'Reports'],
-            ['activity.index', 'activity.*', 'activity', 'Activity History'],
         ];
+        if ($user->isAdmin()) {
+            $sections['Manage'][] = ['categories.index', 'categories.*', 'tag', 'Expense Types'];
+            $sections['Manage'][] = ['users.index', 'users.*', 'users', 'Users'];
+            $sections['Insights'][] = ['activity.index', 'activity.*', 'activity', 'Activity History'];
+        }
     }
     $sections['Account'] = [
         ['notifications.index', 'notifications.*', 'bell', 'Notifications', $user->unreadNotifications()->count()],

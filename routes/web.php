@@ -29,15 +29,15 @@ Route::middleware(['auth', GenerateRecurringExpenses::class])->group(function ()
     Route::get('notifications/{id}', [NotificationController::class, 'open'])->name('notifications.open');
     Route::post('notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
 
-    Route::middleware('admin')->group(function () {
+    // Managers and admins
+    Route::middleware('manage')->group(function () {
         Route::get('approvals', [ApprovalController::class, 'index'])->name('approvals.index');
         Route::post('approvals/bulk', [ApprovalController::class, 'bulkApprove'])->name('approvals.bulk');
         Route::post('approvals/{expense}/approve', [ApprovalController::class, 'approve'])->name('approvals.approve');
         Route::post('approvals/{expense}/reject', [ApprovalController::class, 'reject'])->name('approvals.reject');
 
         Route::get('budgets', [BudgetController::class, 'index'])->name('budgets.index');
-        Route::post('budgets', [BudgetController::class, 'store'])->name('budgets.store');
-        Route::post('budgets/copy', [BudgetController::class, 'copyPrevious'])->name('budgets.copy');
+        Route::get('funds', [FundController::class, 'index'])->name('funds.index');
 
         Route::resource('recurring', RecurringExpenseController::class)
             ->except('show')
@@ -46,15 +46,21 @@ Route::middleware(['auth', GenerateRecurringExpenses::class])->group(function ()
         Route::post('recurring/{recurring}/skip', [RecurringExpenseController::class, 'skip'])->name('recurring.skip');
 
         Route::resource('vendors', VendorController::class);
-        Route::get('activity', [ActivityLogController::class, 'index'])->name('activity.index');
-
-        Route::resource('categories', CategoryController::class)->except('show');
-        Route::resource('funds', FundController::class)->except('show');
-        Route::resource('users', UserController::class)->except(['show', 'destroy']);
 
         Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
         Route::get('reports/pdf', [ReportController::class, 'pdf'])->name('reports.pdf');
         Route::get('reports/excel', [ReportController::class, 'excel'])->name('reports.excel');
+    });
+
+    // Admins only
+    Route::middleware('admin')->group(function () {
+        Route::post('budgets', [BudgetController::class, 'store'])->name('budgets.store');
+        Route::post('budgets/copy', [BudgetController::class, 'copyPrevious'])->name('budgets.copy');
+
+        Route::resource('funds', FundController::class)->except(['index', 'show']);
+        Route::resource('categories', CategoryController::class)->except('show');
+        Route::resource('users', UserController::class)->except(['show', 'destroy']);
+        Route::get('activity', [ActivityLogController::class, 'index'])->name('activity.index');
     });
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

@@ -37,7 +37,7 @@ class User extends Authenticatable implements HasLocalePreference
         'email_notifications' => true,
     ];
 
-    public const ROLES = ['admin' => 'Admin', 'staff' => 'Staff'];
+    public const ROLES = ['admin' => 'Admin', 'manager' => 'Manager', 'staff' => 'Staff'];
 
     /** Languages the app can be shown in, each named in its own language. */
     public const LOCALES = ['en' => 'English', 'bn' => 'বাংলা'];
@@ -51,6 +51,29 @@ class User extends Authenticatable implements HasLocalePreference
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
+    }
+
+    public function isManager(): bool
+    {
+        return $this->role === 'manager';
+    }
+
+    /** Sees the whole office: every expense, approvals, bills, vendors and reports. */
+    public function canManage(): bool
+    {
+        return $this->isAdmin() || $this->isManager();
+    }
+
+    /** Managers approve staff expenses only; their own and other managers' go to an admin. */
+    public function canReview(Expense $expense): bool
+    {
+        return $this->isAdmin() || ($this->isManager() && $expense->user?->role === 'staff');
+    }
+
+    /** Edit or delete: an admin always, everyone else only their own until it is approved. */
+    public function canChange(Expense $expense): bool
+    {
+        return $this->isAdmin() || ($expense->user_id === $this->id && ! $expense->isApproved());
     }
 
     public function expenses(): \Illuminate\Database\Eloquent\Relations\HasMany

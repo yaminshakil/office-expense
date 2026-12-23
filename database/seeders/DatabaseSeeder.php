@@ -19,6 +19,11 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Admin', 'password' => 'password', 'role' => 'admin', 'email_verified_at' => now()]
         );
 
+        User::updateOrCreate(
+            ['email' => 'manager@office.test'],
+            ['name' => 'Manager', 'password' => 'password', 'role' => 'manager', 'email_verified_at' => now()]
+        );
+
         $staff = User::updateOrCreate(
             ['email' => 'staff@office.test'],
             ['name' => 'Staff User', 'password' => 'password', 'role' => 'staff', 'email_verified_at' => now()]

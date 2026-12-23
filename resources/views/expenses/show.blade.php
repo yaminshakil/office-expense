@@ -1,13 +1,13 @@
 <x-page :title="__('Expense Details')">
     <x-slot name="actions">
-        @if (auth()->user()->isAdmin() && $expense->isPending())
+        @if (auth()->user()->canReview($expense) && $expense->isPending())
             <form method="POST" action="{{ route('approvals.approve', $expense) }}">
                 @csrf
                 <button class="btn-success">✓ {{ __('Approve') }}</button>
             </form>
             <a href="{{ route('approvals.index') }}" class="btn-secondary">{{ __('Review in Approvals') }}</a>
         @endif
-        @if (auth()->user()->isAdmin() || ! $expense->isApproved())
+        @if (auth()->user()->canChange($expense))
             <a href="{{ route('expenses.edit', $expense) }}" class="btn-secondary">{{ __('Edit') }}</a>
             <form method="POST" action="{{ route('expenses.destroy', $expense) }}" onsubmit="return confirm({{ Js::from(__('Delete this expense?')) }})">
                 @csrf @method('DELETE')
@@ -20,13 +20,13 @@
         <div class="mb-6 border border-red-200 bg-red-50 text-red-800 rounded-md px-4 py-3 text-sm">
             <strong>{{ __('Not approved') }}</strong> {{ __('by :name on :date.', ['name' => $expense->approver?->name, 'date' => $expense->approved_at?->localFormat('d M Y')]) }}
             {{ __('Reason') }}: {{ $expense->rejection_reason }}
-            @unless (auth()->user()->isAdmin())
-                <br>{{ __('Press "Edit", fix it, and it will be sent to the admin again.') }}
+            @unless (auth()->user()->isAdmin() || ! auth()->user()->canChange($expense))
+                <br>{{ __('Press "Edit", fix it, and it will be sent for approval again.') }}
             @endunless
         </div>
     @elseif ($expense->isPending())
         <div class="mb-6 border border-amber-200 bg-amber-50 text-amber-800 rounded-md px-4 py-3 text-sm">
-            {{ __('Waiting for an admin to approve. It is not counted in the totals yet.') }}
+            {{ __('Waiting for approval. It is not counted in the totals yet.') }}
         </div>
     @endif
 
@@ -38,7 +38,7 @@
                 <div><dt class="text-gray-500">{{ __('Category') }}</dt><dd class="font-medium">{{ t_name($expense->category->name) }}</dd></div>
                 <div><dt class="text-gray-500">{{ __('Payment Method') }}</dt><dd class="font-medium">{{ $expense->payment_method_label }}</dd></div>
                 <div><dt class="text-gray-500">{{ __('Paid To') }}</dt><dd class="font-medium">
-                    @if ($expense->vendor && auth()->user()->isAdmin())
+                    @if ($expense->vendor && auth()->user()->canManage())
                         <a href="{{ route('vendors.show', $expense->vendor) }}" class="link">{{ $expense->paid_to }}</a>
                     @else
                         {{ $expense->paid_to ?: '—' }}

@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\Expense;
 use App\Models\User;
 use Illuminate\Notifications\Notification;
 use Illuminate\Support\Facades\Log;
@@ -31,5 +32,17 @@ class Notifier
         return User::where('role', 'admin')->where('is_active', true)
             ->when($except, fn ($q) => $q->whereKeyNot($except->id))
             ->get();
+    }
+
+    public static function managersAndAdmins()
+    {
+        return User::whereIn('role', ['admin', 'manager'])->where('is_active', true)->get();
+    }
+
+    /** Everyone who may approve this expense, leaving out the one who acted. */
+    public static function reviewers(Expense $expense, ?User $except = null)
+    {
+        return self::managersAndAdmins()
+            ->filter(fn (User $u) => $u->canReview($expense) && ! ($except && $u->is($except)));
     }
 }

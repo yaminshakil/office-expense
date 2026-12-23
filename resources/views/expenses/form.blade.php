@@ -20,7 +20,7 @@
         @elseif (! auth()->user()->isAdmin())
             <div class="mb-4 flex gap-3 rounded-xl border border-brand-100 bg-brand-50 px-4 py-3 text-sm text-brand-900">
                 <x-icon name="clock" class="h-5 w-5 shrink-0 text-brand-600" />
-                <div>{{ __('An admin will check this expense. It is counted after they approve it.') }}</div>
+                <div>{{ __('This expense will be checked first. It is counted after it is approved.') }}</div>
             </div>
         @endif
 

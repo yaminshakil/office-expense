@@ -43,7 +43,7 @@ class AppServiceProvider extends ServiceProvider
 
         \Illuminate\Support\Facades\View::composer('layouts.sidebar', function ($view) {
             $user = auth()->user();
-            $view->with('pendingApprovals', $user?->isAdmin() ? \App\Models\Expense::pending()->count() : 0);
+            $view->with('pendingApprovals', $user?->canManage() ? \App\Models\Expense::pending()->reviewableBy($user)->count() : 0);
         });
     }
 }

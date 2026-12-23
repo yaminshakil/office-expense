@@ -23,7 +23,7 @@
                     @endforeach
                 </select>
                 @if ($isSelf)<input type="hidden" name="role" value="admin">@endif
-                <p class="text-xs text-gray-500 mt-1">{{ __('Admin: everything. Staff: add & see own expenses only.') }}</p>
+                <p class="text-xs text-gray-500 mt-1">{{ __('Admin: everything. Manager: approve staff expenses, bills, vendors and reports. Staff: add & see own expenses only.') }}</p>
             </div>
             <div class="flex items-center">
                 <label class="flex items-center gap-2 text-sm">
