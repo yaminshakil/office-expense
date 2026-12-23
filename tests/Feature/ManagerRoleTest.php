@@ -167,6 +167,28 @@ class ManagerRoleTest extends TestCase
         $this->assertSame(0, $this->staff->notifications()->count());
     }
 
+    public function test_admin_is_told_when_their_own_entry_breaks_a_budget(): void
+    {
+        Budget::create(['month' => today()->startOfMonth(), 'category_id' => $this->category->id, 'amount' => 100]);
+
+        // Browsers send every form value as text.
+        $this->actingAs($this->admin)->post('/expenses', [
+            'expense_date' => today()->toDateString(), 'category_id' => (string) $this->category->id, 'amount' => '150', 'payment_method' => 'cash',
+        ])->assertSessionHasNoErrors();
+
+        $this->assertSame('Budget exceeded: Transport', $this->admin->notifications()->first()?->data['title']);
+    }
+
+    public function test_switching_a_user_off_ends_their_session(): void
+    {
+        $this->actingAs($this->staff)->get('/dashboard')->assertOk();
+        $this->staff->update(['is_active' => false]);
+
+        $this->get('/expenses')->assertRedirect('/login')->assertSessionHasErrors('email');
+        $this->assertGuest();
+        $this->get('/login')->assertOk();
+    }
+
     public function test_admin_can_make_a_manager_and_staff_stay_restricted(): void
     {
         $this->actingAs($this->admin)->get('/users/create')->assertSee('value="manager"', false);

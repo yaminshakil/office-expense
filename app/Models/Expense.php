@@ -34,6 +34,8 @@ class Expense extends Model
     protected function casts(): array
     {
         return [
+            // Forms send ids as text; budgets compare them as numbers.
+            'category_id' => 'integer',
             'expense_date' => 'date',
             'amount' => 'decimal:2',
             'approved_at' => 'datetime',

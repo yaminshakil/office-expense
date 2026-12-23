@@ -430,6 +430,7 @@
     "You can only change your own expenses.": "আপনি শুধু নিজের খরচ বদলাতে পারবেন।",
     "You have not added any expenses yet.": "আপনি এখনো কোনো খরচ যোগ করেননি।",
     "You're all caught up.": "নতুন কিছু নেই।",
+    "Your account is switched off. Please contact an admin.": "আপনার অ্যাকাউন্ট বন্ধ আছে। অ্যাডমিনের সাথে যোগাযোগ করুন।",
     "Your email address is unverified.": "আপনার ইমেইল যাচাই করা হয়নি।",
     "Your expense of :amount for :category on :date was approved by :name.": ":date তারিখের “:category” বাবদ আপনার :amount খরচ :name অনুমোদন করেছেন।",
     "Your expense of :amount for :category on :date was rejected by :name.": ":date তারিখের “:category” বাবদ আপনার :amount খরচ :name ফেরত দিয়েছেন।",
